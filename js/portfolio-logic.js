@@ -400,9 +400,9 @@
 
   var CLIENT_REVIEWS = [
     {
-      id: 'jefta',
-      name: 'Jefta',
-      initials: 'JF',
+      id: 'jephter',
+      name: 'Jephter',
+      initials: 'JP',
       projectType: 'YouTube Automation Pipeline',
       category: 'automation',
       outcome: 'Hands-free video production & publishing line',

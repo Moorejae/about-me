@@ -159,7 +159,7 @@ test('services, why-work-with-me, and all 7 named client reviews are complete wi
   assert.equal(CLIENT_REVIEWS.length, 7);
 
   const clientNames = CLIENT_REVIEWS.map((r) => r.name);
-  for (const required of ['Jefta', 'Emmanuel', 'Victor', 'Stephen', 'Kesta', 'Jennifer', 'Michael']) {
+  for (const required of ['Jephter', 'Emmanuel', 'Victor', 'Stephen', 'Kesta', 'Jennifer', 'Michael']) {
     assert.ok(clientNames.includes(required), `Missing client review for ${required}`);
   }
 
