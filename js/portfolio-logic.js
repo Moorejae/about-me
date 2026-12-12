@@ -21,7 +21,11 @@
       featured: true,
       metric: '5 ms DB round-trip · 2,480+ tests',
       summary:
-        'Eliminates the productivity drain of repeating business context across disconnected AI tools by storing portable memory inside a user’s own Google Drive and serving it to Claude and Grok over a Cloudflare MCP server. Teams and founders get instant continuity, hardened data ownership, and sub-10 ms backend responsiveness without vendor lock-in.',
+        'Eliminates the productivity drain of repeating business context across disconnected AI tools by storing portable memory inside a user’s own Google Drive and serving it to Claude and Grok over a Cloudflare MCP server.',
+      aboutSite:
+        'REZMO (rezmo.online) is a full-stack SaaS platform that gives founders, teams, and power users one portable AI memory vault stored directly in their own Google Drive. It connects seamlessly to Claude, Grok, and MCP-compatible workflows through a consent-gated Cloudflare Workers server backed by colocated PostgreSQL 17 and Redis.',
+      howItDrivesSales:
+        'It converts skeptical SaaS buyers by solving privacy and vendor lock-in upfront with transparent Google Drive ownership, live interactive proof of 5 ms speed, and non-technical onboarding guides. Frictionless Paystack billing and search-optimized landing architecture turn organic AI traffic directly into recurring paid subscriptions.',
       highlights: [
         'Consent-gated MCP server deployed on Cloudflare Workers, DNS & WAF',
         'Colocated PostgreSQL 17 & Redis architecture reducing DB latency from 112 ms to 5 ms',
@@ -41,7 +45,11 @@
       featured: false,
       metric: 'Interactive illumination · Live APR estimator',
       summary:
-        'Transforms high-ticket exotic and EV browsing into an interactive digital showroom with touch-awakened vehicle illumination, trim inspection, and a live monthly ownership calculator. Converts qualified buyers straight into showroom appointments or home concierge test drives with zero friction.',
+        'Transforms high-ticket exotic and EV browsing into an interactive digital showroom with touch-awakened vehicle illumination, trim inspection, and a live monthly ownership calculator.',
+      aboutSite:
+        'Veloce Motors is a luxury automotive flagship website built for exotic and performance EV dealerships showcasing flagship Mercedes-AMG, Lamborghini, and Porsche inventory. Visitors inspect trims, illuminate headlights interactively, and explore performance specifications in a high-contrast digital gallery.',
+      howItDrivesSales:
+        'High-ticket buyers hesitate when pricing feels opaque, so the live financing calculator lets prospects adjust down payment, trade-in value, and credit tier to see real monthly ownership numbers in seconds. Once emotionally engaged with a specific model, a one-step showroom visit or home concierge test-drive scheduler captures qualified buyer leads immediately.',
       highlights: [
         'Touch-activated headlight illumination across flagship Mercedes-AMG, Lamborghini & Porsche models',
         'Real-time payment calculator with down payment, trade-in, term & credit tier controls',
@@ -61,7 +69,11 @@
       featured: false,
       metric: 'Mood-shifting UI · Timed pickup bar',
       summary:
-        'Replaces static café menus with a moody, flavor-responsive digital flagship where guests explore ceremonial matcha and botanical drinks with instant customization. Increases average order size and speeds up counter throughput through built-in express pickup time-slot booking.',
+        'Replaces static café menus with a moody, flavor-responsive digital flagship where guests explore ceremonial matcha and botanical drinks with instant customization.',
+      aboutSite:
+        'Glacé Atelier is an atmospheric digital flagship for a specialty ceremonial matcha and botanical beverage house. Each drink shifts the site lighting and palette in real time while presenting tasting notes, milk options, and handcrafted preparation details inside an intuitive split-panel menu.',
+      howItDrivesSales:
+        'Visual flavor storytelling makes signature upgrades and seasonal add-ons feel irresistible, lifting average ticket size per guest. Built-in express pickup time-slot booking removes morning queue friction so busy customers prepay online and collect right on schedule.',
       highlights: [
         'Dynamic atmospheric color transitions synced to each signature drink',
         'Interactive split-panel artisanal menu with quick-add and customization controls',
@@ -81,7 +93,11 @@
       featured: false,
       metric: '5 island guides · Private route builder',
       summary:
-        'Removes multi-island trip planning overwhelm by letting travelers visually compare Santorini, Milos, Mykonos, Zakynthos, and Crete inside one fluid interactive explorer. Guides high-intent luxury travelers straight into a tailored private island-hopping inquiry desk for higher booking conversion.',
+        'Removes multi-island trip planning overwhelm by letting travelers visually compare Santorini, Milos, Mykonos, Zakynthos, and Crete inside one fluid interactive explorer.',
+      aboutSite:
+        'Greece Islands is a luxury Mediterranean travel discovery and concierge website designed for boutique tour operators and private yacht planners. Travelers flip through an interactive fanned destination deck with real coordinates, hidden coves, and curated daily rates across five iconic Aegean islands.',
+      howItDrivesSales:
+        'Instead of losing travelers to scattered research tabs, the site keeps high-intent guests immersed inside a guided exploration journey that highlights curated itineraries and transparent price bands. Every destination drawer funnels directly into a structured private concierge inquiry form built for fast 24-hour booking conversion.',
       highlights: [
         'Interactive 3D fanned destination deck with live coordinates and landmark previews',
         'Deep-dive island explorer drawer with must-see coves, beaches, and daily rates',
@@ -101,7 +117,11 @@
       featured: false,
       metric: 'Dynamic garment stage · Spec-backed trust',
       summary:
-        'Justifies premium outerwear pricing by pairing cinematic, color-reactive garment switching with an interactive material atelier proving waterproof performance and fabric specs before checkout. Cuts shopper hesitation and returns with rapid sizing selection and frictionless quick-view purchasing.',
+        'Justifies premium outerwear pricing by pairing cinematic, color-reactive garment switching with an interactive material atelier proving waterproof performance before checkout.',
+      aboutSite:
+        'KOVA Apparel is a direct-to-consumer e-commerce storefront for high-performance technical outerwear engineered for harsh climates. Shoppers switch colorways on a full-bleed garment stage and inspect 3-layer storm ripstop specs inside an interactive material engineering dossier.',
+      howItDrivesSales:
+        'Premium apparel sells when buyers trust the engineering behind the price tag, so surfacing waterproof ratings, seam construction, and fit matrices right beside the garment removes purchase hesitation and lowers return rates. Quick-view sizing and a one-tap slide-out bag turn browsing momentum directly into completed checkouts.',
       highlights: [
         'Full-bleed colorway stage adapting instantly to each technical outerwear piece',
         'Quick-view modal with size matrix, garment specs, and one-tap bag updates',
@@ -121,7 +141,11 @@
       featured: false,
       metric: 'Hotspot tour · Instant session total',
       summary:
-        'Eliminates booking drop-off for boutique hospitality by combining an interactive thermal pool hotspot tour with a guided three-stage contrast hydrotherapy walkthrough. Guests move smoothly from exploring treatments and enhancements to confirming paid reservations with transparent live totals.',
+        'Eliminates booking drop-off for boutique hospitality by combining an interactive thermal pool hotspot tour with a guided three-stage contrast hydrotherapy walkthrough.',
+      aboutSite:
+        'Maren Thermal House is a serene hospitality and direct-reservation website for an architectural bathhouse and wellness sanctuary. Guests tour the facility through numbered sensory hotspots with live water temperatures and explore filterable bodywork, facials, and half-day rituals.',
+      howItDrivesSales:
+        'By letting visitors virtually walk through the contrast hydrotherapy experience before booking, the site builds immediate desire for higher-margin multi-hour rituals and enhancements. A live session calculator shows exact pricing by treatment, guest count, and add-ons so guests confirm direct reservations without phone back-and-forth or third-party booking commissions.',
       highlights: [
         'Interactive architectural pool diagram with numbered sensory hotspots and live temperature readout',
         'Filterable bodywork, facial, and half-day ritual selection synced directly into booking',
@@ -141,7 +165,11 @@
       featured: false,
       metric: 'Live bowl customizer · B2B catering funnel',
       summary:
-        'Removes ordering friction for health-conscious diners by letting customers inspect macros, customize bowl portions and add-ons live, and check out in seconds. Captures higher-value corporate revenue through a dedicated office lunch and event catering request flow.',
+        'Removes ordering friction for health-conscious diners by letting customers inspect macros, customize bowl portions and add-ons live, and check out in seconds.',
+      aboutSite:
+        'Salad Kitchen is a fast-casual digital ordering and corporate catering website built for a scratch-kitchen gourmet bowl brand. Diners explore macro breakdowns, ingredient sourcing, and verified guest ratings while customizing portions and toppings inside a split-screen bowl builder.',
+      howItDrivesSales:
+        'Real-time price and topping updates encourage effortless protein and dressing upgrades on every single consumer order, boosting average order value immediately. Alongside individual ordering, a dedicated office lunch and event catering request flow captures recurring high-ticket B2B contracts.',
       highlights: [
         'Split-screen interactive bowl customizer with instant portion and topping price recalculation',
         'Scratch-kitchen recipe transparency and verified 4.8-star guest review grid',
@@ -161,7 +189,11 @@
       featured: false,
       metric: '5 signature flavors · Custom pint boxes',
       summary:
-        'Turns impulse dessert discovery into direct-to-consumer revenue with a lively flavor-shifting storefront, instant nutrition breakdowns, and size-selectable pint checkout. Expands customer lifetime value with seasonal batch waitlists and multi-pint gathering box orders.',
+        'Turns impulse dessert discovery into direct-to-consumer revenue with a lively flavor-shifting storefront, instant nutrition breakdowns, and size-selectable pint checkout.',
+      aboutSite:
+        'Creamy Creamery is a playful direct-to-consumer e-commerce site for an artisanal Swedish ice cream maker. Shoppers explore five signature flavors through a color-synced carousel with instant nutrition facts, size options (250g, 500g, 800g), and seasonal batch previews.',
+      howItDrivesSales:
+        'Tactile flavor switching triggers immediate impulse appeal while transparent sizing and one-click add-to-bag remove checkout friction on mobile and desktop. Multi-pint gathering boxes, holiday gift configurators, and seasonal batch waitlists turn one-time pint buyers into repeat high-value customers.',
       highlights: [
         'Color-synced flavor carousel showcasing Mint Chip, Berry Swirl, Salted Caramel, Vanilla & Cookies',
         'Quick-inspect pint modal with 250g/500g/800g pricing and one-click add-to-bag',
