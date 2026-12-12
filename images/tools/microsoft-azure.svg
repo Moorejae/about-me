@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Microsoft Azure">
+    <defs>
+      <linearGradient id="az1" x1="18" y1="8" x2="10" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#114A8B"/>
+        <stop offset="100%" stop-color="#0669BC"/>
+      </linearGradient>
+      <linearGradient id="az2" x1="25" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3CCBF4"/>
+        <stop offset="100%" stop-color="#2892DF"/>
+      </linearGradient>
+    </defs>
+    <path d="M18.2 7.5H29.4L17.9 40.5H8.5C7.1 40.5 6.2 39.1 6.7 37.8L16.3 9.2C16.6 8.2 17.3 7.5 18.2 7.5Z" fill="url(#az1)"/>
+    <path d="M37.4 31.2H18.4C17.6 31.2 17.2 32.1 17.8 32.7L27.9 40.2C28.3 40.4 28.8 40.5 29.2 40.5H40.3L37.4 31.2Z" fill="#0078D4"/>
+    <path d="M29.4 7.5H18.3C19.2 7.5 20.1 8.1 20.4 9L30.8 39.2C31.1 40 31.8 40.5 32.6 40.5H39.8C41.2 40.5 42.1 39.1 41.6 37.8L31.4 9.1C31.1 8.1 30.3 7.5 29.4 7.5Z" fill="url(#az2)"/>
+  </svg>

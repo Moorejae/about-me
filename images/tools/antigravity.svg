@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Antigravity">
+    <defs>
+      <linearGradient id="ag" x1="8" y1="38" x2="40" y2="10" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4285F4"/>
+        <stop offset="38%" stop-color="#34A853"/>
+        <stop offset="72%" stop-color="#FBBC05"/>
+        <stop offset="100%" stop-color="#EA4335"/>
+      </linearGradient>
+    </defs>
+    <path d="M10.5 37.5C15.2 24.8 19.4 11.5 24 11.5C28.6 11.5 32.8 24.8 37.5 37.5" stroke="url(#ag)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15.8 28.5C19.8 24.8 28.2 24.8 32.2 28.5" stroke="url(#ag)" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="24" cy="7.5" r="2.6" fill="#4285F4"/>
+  </svg>

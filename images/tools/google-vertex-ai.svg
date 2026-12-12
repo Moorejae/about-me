@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Google Vertex AI">
+    <path d="M24 6L39.6 15V33L24 42L8.4 33V15L24 6Z" stroke="#4285F4" stroke-width="2.8" fill="#4285F4" fill-opacity="0.1"/>
+    <path d="M24 6V24M24 24L39.6 15M24 24L8.4 15M24 24V42" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="24" cy="24" r="4.5" fill="#4285F4"/>
+    <circle cx="24" cy="8.5" r="3" fill="#669DF6"/>
+    <circle cx="37.5" cy="31.5" r="3" fill="#34A853"/>
+    <circle cx="10.5" cy="31.5" r="3" fill="#FBBC05"/>
+  </svg>

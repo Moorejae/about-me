@@ -8,18 +8,24 @@ const {
   validateInquiry,
 } = require('./portfolio-logic');
 
-test('catalog includes rezmo.online plus all 7 attached showcase builds', () => {
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('catalog includes rezmo.online plus all 7 attached showcase builds with HD masters', () => {
   assert.equal(PROJECTS.length, 8);
   const rezmo = PROJECTS.find((p) => p.id === 'rezmo');
   assert.ok(rezmo);
   assert.equal(rezmo.domain, 'rezmo.online');
 
-  const attachedVideos = PROJECTS.filter((p) => p.video.startsWith('/assets/aistudio/'));
-  assert.equal(attachedVideos.length, 7);
+  const hdVideos = PROJECTS.filter((p) => p.video.startsWith('videos/hd/') && p.video.endsWith('-hd.mp4'));
+  assert.equal(hdVideos.length, 8);
 
+  const rootDir = path.resolve(__dirname, '..');
   for (const project of PROJECTS) {
     assert.ok(project.summary.length > 80, `Summary too short for ${project.id}`);
     assert.ok(project.poster.startsWith('images/'), `Missing poster for ${project.id}`);
+    assert.ok(fs.existsSync(path.join(rootDir, project.video)), `Missing HD video file: ${project.video}`);
+    assert.ok(fs.existsSync(path.join(rootDir, project.poster)), `Missing poster file: ${project.poster}`);
     assert.ok(Array.isArray(project.tags) && project.tags.length === 3);
   }
 });
@@ -95,3 +101,97 @@ test('hero copy rotator defines 4 clean slides without em dashes and cycles safe
   assert.equal(getNextSlideIndex(0, 4, -1), 3);
   assert.equal(getNextSlideIndex(1, 0, 1), 0);
 });
+
+test('toolbox includes all 25 tools with valid local SVG assets and working category filters', () => {
+  const { TOOLS, TOOL_CATEGORIES, filterTools, generateScatterTransforms } = require('./portfolio-logic');
+  assert.equal(TOOLS.length, 25);
+  assert.equal(TOOL_CATEGORIES.length, 5);
+
+  const rootDir = path.resolve(__dirname, '..');
+  const requiredNames = [
+    'Google AI Studio',
+    'Google Vertex AI',
+    'Google Cloud (GCP)',
+    'Microsoft Azure',
+    'DeepSeek',
+    'Kimi',
+    'Claude',
+    'OpenAI',
+    'Cursor',
+    'Grok',
+    'Gemini',
+    'Claude Code',
+    'Slack',
+    'Jira',
+    'VS Code',
+    'Antigravity',
+    'GitHub',
+    'Hugging Face',
+    'YouTube',
+    'Google Sheets',
+  ];
+  const toolNames = TOOLS.map((t) => t.name);
+  for (const name of requiredNames) {
+    assert.ok(toolNames.includes(name), `Missing required tool: ${name}`);
+  }
+
+  for (const tool of TOOLS) {
+    assert.ok(fs.existsSync(path.join(rootDir, tool.icon)), `Missing tool icon SVG: ${tool.icon}`);
+    assert.equal(tool.role.includes('—'), false);
+  }
+
+  assert.equal(filterTools(TOOLS, 'all').length, 25);
+  assert.ok(filterTools(TOOLS, 'ai').length >= 8);
+  assert.ok(filterTools(TOOLS, 'cloud').length >= 5);
+  assert.ok(filterTools(TOOLS, 'dev').length >= 5);
+  assert.ok(filterTools(TOOLS, 'ops').length >= 5);
+
+  const scatterA = generateScatterTransforms(TOOLS, 1);
+  const scatterB = generateScatterTransforms(TOOLS, 2);
+  assert.equal(scatterA.length, 25);
+  assert.notEqual(scatterA[0].rot, scatterB[0].rot);
+});
+
+test('services, why-work-with-me, and all 7 named client reviews are complete with zero em dashes', () => {
+  const { SERVICES, WHY_WORK_WITH_ME, CLIENT_REVIEWS, filterReviews } = require('./portfolio-logic');
+  assert.equal(SERVICES.length, 6);
+  assert.equal(WHY_WORK_WITH_ME.length, 4);
+  assert.equal(CLIENT_REVIEWS.length, 7);
+
+  const clientNames = CLIENT_REVIEWS.map((r) => r.name);
+  for (const required of ['Jefta', 'Emmanuel', 'Victor', 'Stephen', 'Kesta', 'Jennifer', 'Michael']) {
+    assert.ok(clientNames.includes(required), `Missing client review for ${required}`);
+  }
+
+  for (const rev of CLIENT_REVIEWS) {
+    assert.ok(rev.quote.length >= 100, `Quote too short for ${rev.name}`);
+    assert.equal(rev.quote.includes('—'), false);
+    assert.equal(rev.outcome.includes('—'), false);
+  }
+
+  for (const svc of SERVICES) {
+    assert.equal(svc.summary.includes('—'), false);
+    assert.equal(svc.deliverable.includes('—'), false);
+  }
+
+  assert.equal(filterReviews(CLIENT_REVIEWS, 'all').length, 7);
+  assert.equal(filterReviews(CLIENT_REVIEWS, 'automation').length, 3);
+  assert.equal(filterReviews(CLIENT_REVIEWS, 'web').length, 4);
+});
+
+test('footer social links have matching local SVG brand images on disk', () => {
+  const rootDir = path.resolve(__dirname, '..');
+  const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const expectedIcons = [
+    'images/socials/linkedin.svg',
+    'images/socials/github.svg',
+    'images/socials/upwork.svg',
+    'images/socials/gmail.svg',
+  ];
+  for (const iconPath of expectedIcons) {
+    assert.ok(fs.existsSync(path.join(rootDir, iconPath)), `Missing social icon: ${iconPath}`);
+    assert.ok(html.includes(iconPath), `index.html missing social icon reference: ${iconPath}`);
+  }
+  assert.equal(html.includes('—'), false, 'index.html must not contain em dashes');
+});
+

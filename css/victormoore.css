@@ -970,10 +970,10 @@ textarea {
 .showcase-media-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: 22px;
   overflow: hidden;
-  background: #08120f;
+  background: #060e0b;
   border: 1px solid var(--pine-border-strong);
   box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.65);
 }
@@ -995,7 +995,8 @@ textarea {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #060e0b;
   transition: opacity 260ms var(--ease-out), transform 380ms var(--ease-out);
 }
 
@@ -1010,7 +1011,7 @@ textarea {
 .showcase-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(16, 32, 27, 0.04) 40%, rgba(10, 20, 17, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(16, 32, 27, 0) 62%, rgba(8, 18, 15, 0.86) 100%);
   pointer-events: none;
 }
 
@@ -1651,6 +1652,73 @@ textarea {
   transform: translateX(3px);
 }
 
+.footer-social-list {
+  gap: 11px;
+}
+
+.footer-dir-list .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 0;
+  max-width: 100%;
+}
+
+.footer-social-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 16px rgba(5, 10, 14, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.footer-social-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+}
+
+.footer-social-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.footer-social-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(244, 248, 251, 0.96);
+}
+
+.footer-social-handle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.25;
+  color: rgba(214, 226, 236, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-dir-list .footer-social-link:hover .footer-social-icon-wrap {
+  background: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(5, 10, 14, 0.48);
+}
+
+.footer-dir-list .footer-social-link:hover .footer-social-handle {
+  color: rgba(244, 248, 251, 0.9);
+}
+
 .footer-cta-actions {
   margin-top: 22px;
   display: flex;
@@ -1763,7 +1831,7 @@ textarea {
 
 .modal-dialog {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1160px;
   max-height: 92vh;
   overflow-y: auto;
   border-radius: 22px;
@@ -1825,14 +1893,19 @@ textarea {
 
 .modal-video-stage {
   width: 100%;
-  aspect-ratio: 16 / 9;
   background: #060e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-video-stage video {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 70vh;
   object-fit: contain;
+  background: #060e0b;
 }
 
 .modal-details {
@@ -2058,8 +2131,20 @@ textarea {
     min-height: 118px;
   }
   .footer-directory {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px 16px;
+  }
+  .footer-social-icon-wrap {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .footer-social-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .footer-social-handle {
+    display: none;
   }
   .footer-dir-wide {
     grid-column: 1 / -1;
@@ -2091,6 +2176,948 @@ textarea {
   .footer-monument {
     margin: 14px -4px 6px;
     font-size: clamp(1.36rem, 6.8vw, 2.5rem);
+  }
+}
+
+/* ==========================================================================
+   NEW EDITORIAL SECTIONS: ABOUT ME, SERVICES, SCATTERED LEGO TOOLBOX,
+   WHY WORK WITH ME & CLIENT REVIEWS
+   ========================================================================== */
+
+.section-header-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.section-display-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.section-header-copy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 48ch;
+}
+
+/* ---------- 02. About Me ---------- */
+.about-section,
+.services-section,
+.tools-section,
+.why-section,
+.reviews-section {
+  scroll-margin-top: 84px;
+}
+
+.about-section {
+  padding: 108px 0 96px;
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.about-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-photo-frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #e8e6df;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 24px 54px -26px rgba(17, 19, 21, 0.24);
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.about-fact-val {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+.about-fact-lbl {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.about-title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.about-lead {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.58;
+  font-weight: 500;
+  color: var(--ink-primary);
+  max-width: 56ch;
+}
+
+.about-body {
+  margin: 0 0 30px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.about-principles {
+  border-top: 1px solid var(--border-light);
+  margin-bottom: 32px;
+}
+
+.about-principle-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-light);
+  align-items: baseline;
+}
+
+.ap-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.ap-val {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.ap-val a {
+  color: var(--pine-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- 03. Services ---------- */
+.services-section {
+  padding: 108px 0 96px;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-light);
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-light-strong);
+  box-shadow: 0 20px 42px -26px rgba(17, 19, 21, 0.22);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pine-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-kicker {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.service-title {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.service-summary {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.64;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.service-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-deliverable {
+  font-size: 13px;
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.service-inquire-btn {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pine-dark);
+  cursor: pointer;
+  transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.service-inquire-btn:hover {
+  color: #1c6b3a;
+  transform: translateX(3px);
+}
+
+/* ---------- 05. Interactive Scattered Lego Toolbox ---------- */
+.tools-section {
+  padding: 108px 0 116px;
+  background: var(--bg-paper);
+}
+
+.toolbox-case {
+  border-radius: 28px;
+  background: #e6e8e3;
+  border: 1px solid rgba(17, 19, 21, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 28px 64px -32px rgba(17, 19, 21, 0.24);
+  overflow: visible;
+}
+
+.toolbox-lid-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  background: #eff1ec;
+  border-bottom: 1px solid rgba(17, 19, 21, 0.1);
+  border-radius: 27px 27px 0 0;
+}
+
+.toolbox-lid-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbox-latch {
+  display: inline-block;
+  width: 34px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #2b3530 0%, #10201b 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.toolbox-case-label {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbox-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbox-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(17, 19, 21, 0.06);
+}
+
+.toolbox-filter-btn {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.toolbox-filter-btn:hover {
+  color: var(--ink-primary);
+}
+
+.toolbox-filter-btn.is-active {
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 6px rgba(17, 19, 21, 0.1);
+}
+
+.toolbox-layout-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbox-action-btn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 19, 21, 0.16);
+  background: var(--bg-white);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.toolbox-action-btn:hover {
+  border-color: var(--ink-primary);
+}
+
+.toolbox-action-btn.is-active {
+  background: var(--pine-dark);
+  border-color: var(--pine-dark);
+  color: #ffffff;
+}
+
+/* Recessed Lego Baseplate Tray */
+.toolbox-tray {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 34px 20px;
+  padding: 54px 36px 46px;
+  background-color: #f4f5f0;
+  background-image: radial-gradient(circle, rgba(16, 32, 27, 0.09) 2.2px, transparent 2.6px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 6px 18px rgba(16, 32, 27, 0.06);
+}
+
+.lego-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 108px;
+}
+
+.lego-brick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border-radius: 18px;
+  border: 1.5px solid rgba(17, 19, 21, 0.12);
+  background: var(--bg-white);
+  cursor: pointer;
+  transform: translate(var(--brick-dx, 0px), var(--brick-dy, 0px)) rotate(var(--brick-rot, 0deg));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 rgba(16, 32, 27, 0.13),
+    0 12px 24px -10px rgba(16, 32, 27, 0.24);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Embossed Lego top studs */
+.lego-studs {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.lego-studs span {
+  display: block;
+  width: 18px;
+  height: 7px;
+  border-radius: 5px 5px 1px 1px;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e6e1 100%);
+  border: 1px solid rgba(17, 19, 21, 0.14);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.lego-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.lego-icon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 180ms var(--ease-out);
+}
+
+.toolbox-tray.is-tidy .lego-brick {
+  transform: translate(0px, 0px) rotate(0deg);
+}
+
+.lego-brick.is-dimmed {
+  opacity: 0.22;
+}
+
+.lego-brick:hover,
+.lego-brick:focus-visible,
+.lego-brick.is-pinned {
+  z-index: 25;
+  opacity: 1;
+  border-color: var(--brick-accent, var(--pine-dark));
+  transform: translate(0px, -11px) rotate(0deg) scale(1.13);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    0 7px 0 var(--brick-accent, var(--pine-dark)),
+    0 22px 34px -12px rgba(16, 32, 27, 0.34);
+  outline: none;
+}
+
+.lego-brick:hover .lego-icon,
+.lego-brick:focus-visible .lego-icon,
+.lego-brick.is-pinned .lego-icon {
+  transform: scale(1.06);
+}
+
+/* Floating Tool Nameplate Tooltip */
+.lego-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 16px);
+  transform: translate(-50%, 6px) scale(0.94);
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--pine-dark);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 12px 24px -8px rgba(16, 32, 27, 0.45);
+  transition: opacity 150ms var(--ease-out), transform 170ms var(--ease-out);
+}
+
+.lego-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--pine-dark);
+}
+
+.lego-brick:hover .lego-tooltip,
+.lego-brick:focus-visible .lego-tooltip,
+.lego-brick.is-pinned .lego-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.toolbox-readout-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  background: var(--pine-dark);
+  color: var(--pine-text);
+  border-radius: 0 0 27px 27px;
+  font-size: 13.5px;
+}
+
+.toolbox-readout-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-lime);
+}
+
+.toolbox-readout-name {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.toolbox-readout-sep {
+  color: var(--pine-muted);
+}
+
+.toolbox-readout-role {
+  color: var(--pine-secondary);
+}
+
+/* ---------- 08. Why Work With Me (Dark Pine Zone) ---------- */
+.why-section {
+  padding: 96px 0 112px;
+  border-top: 1px solid var(--pine-border);
+}
+
+.why-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.why-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--pine-text);
+  text-wrap: balance;
+}
+
+.why-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--pine-secondary);
+  max-width: 48ch;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.why-card {
+  padding: 32px;
+  border-radius: 22px;
+  background: var(--pine-surface);
+  border: 1px solid var(--pine-border);
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.why-card:hover {
+  border-color: var(--pine-border-strong);
+  transform: translateY(-3px);
+}
+
+.why-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.why-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.why-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pine-muted);
+}
+
+.why-card-title {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  color: #ffffff;
+}
+
+.why-card-copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.66;
+  color: var(--pine-secondary);
+}
+
+/* ---------- 09. Client Reviews ---------- */
+.reviews-section {
+  padding: 108px 0 36px;
+  background: var(--bg-paper);
+}
+
+.reviews-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-bottom: 40px;
+}
+
+.reviews-filter-bar {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(17, 19, 21, 0.06);
+  justify-self: end;
+}
+
+.reviews-filter-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.reviews-filter-btn:hover {
+  color: var(--ink-primary);
+}
+
+.reviews-filter-btn.is-active {
+  background: var(--pine-dark);
+  color: #ffffff;
+}
+
+/* 6-column geometric grid so 7 reviews (2+3+2), 3 reviews (3), and 4 reviews (2+2) form balanced rows */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.reviews-grid[data-count="7"] .review-card:nth-child(1),
+.reviews-grid[data-count="7"] .review-card:nth-child(2),
+.reviews-grid[data-count="7"] .review-card:nth-child(6),
+.reviews-grid[data-count="7"] .review-card:nth-child(7) {
+  grid-column: span 3;
+}
+
+.reviews-grid[data-count="7"] .review-card:nth-child(3),
+.reviews-grid[data-count="7"] .review-card:nth-child(4),
+.reviews-grid[data-count="7"] .review-card:nth-child(5) {
+  grid-column: span 2;
+}
+
+.reviews-grid[data-count="3"] .review-card {
+  grid-column: span 2;
+}
+
+.reviews-grid[data-count="4"] .review-card {
+  grid-column: span 3;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-light-strong);
+  box-shadow: 0 18px 36px -24px rgba(17, 19, 21, 0.2);
+}
+
+.review-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.review-project-type {
+  font-weight: 700;
+  color: var(--pine-dark);
+}
+
+.review-quote {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: var(--ink-primary);
+  flex: 1;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.review-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pine-dark);
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.review-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.review-role {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Responsive Rules for New Sections ---------- */
+@media (max-width: 1080px) {
+  .about-grid,
+  .section-header-split,
+  .why-header {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-media-col {
+    max-width: 460px;
+  }
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolbox-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 46px 24px 38px;
+  }
+  .reviews-filter-bar {
+    justify-self: start;
+  }
+  .reviews-grid,
+  .reviews-grid[data-count="7"],
+  .reviews-grid[data-count="3"],
+  .reviews-grid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reviews-grid .review-card,
+  .reviews-grid[data-count="7"] .review-card:nth-child(n),
+  .reviews-grid[data-count="3"] .review-card,
+  .reviews-grid[data-count="4"] .review-card {
+    grid-column: span 1;
+  }
+  .reviews-grid[data-count="7"] .review-card:nth-child(7) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .about-section,
+  .services-section,
+  .tools-section,
+  .why-section,
+  .reviews-section {
+    padding: 72px 0 64px;
+  }
+  .about-principle-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .services-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card,
+  .why-card,
+  .review-card {
+    padding: 22px;
+  }
+  .toolbox-lid-bar {
+    padding: 16px;
+  }
+  .toolbox-toolbar {
+    width: 100%;
+    min-width: 0;
+  }
+  .toolbox-filters {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .toolbox-filter-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .reviews-filter-bar {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .toolbox-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 12px;
+    padding: 40px 14px 34px;
+  }
+  .lego-slot {
+    min-height: 86px;
+  }
+  .lego-brick {
+    width: 74px;
+    height: 74px;
+    border-radius: 15px;
+  }
+  .lego-face {
+    padding: 14px;
+  }
+  .lego-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .lego-studs {
+    gap: 10px;
+  }
+  .lego-studs span {
+    width: 14px;
+    height: 6px;
+  }
+  .toolbox-readout-bar {
+    padding: 14px 16px;
+    font-size: 12.5px;
+  }
+  .reviews-grid,
+  .reviews-grid[data-count="7"],
+  .reviews-grid[data-count="3"],
+  .reviews-grid[data-count="4"] {
+    grid-template-columns: 1fr;
+  }
+  .reviews-grid[data-count="7"] .review-card:nth-child(7) {
+    grid-column: span 1;
   }
 }
 

@@ -17,7 +17,7 @@
       categoryLabel: 'AI & Cloud',
       tags: ['AI Memory Layer', 'Cloudflare MCP', 'Full-Stack SaaS'],
       poster: 'images/project-rezmo.png',
-      video: 'videos/rezmo-demo.mp4',
+      video: 'videos/hd/rezmo-demo-hd.mp4',
       featured: true,
       metric: '5 ms DB round-trip · 2,480+ tests',
       summary:
@@ -37,7 +37,7 @@
       categoryLabel: 'Commerce & Luxury',
       tags: ['Interactive Showroom', 'Financing Engine', 'Concierge Booking'],
       poster: 'images/showcase-veloce.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.37.54_cb5be6af.mp4',
+      video: 'videos/hd/veloce-motors-hd.mp4',
       featured: false,
       metric: 'Interactive illumination · Live APR estimator',
       summary:
@@ -57,7 +57,7 @@
       categoryLabel: 'Hospitality & Food',
       tags: ['Digital Flagship', 'Artisanal Menu', 'Express Pickup'],
       poster: 'images/showcase-glace.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.37.22_48e86059.mp4',
+      video: 'videos/hd/glace-atelier-hd.mp4',
       featured: false,
       metric: 'Mood-shifting UI · Timed pickup bar',
       summary:
@@ -77,7 +77,7 @@
       categoryLabel: 'Travel & Wellness',
       tags: ['Destination Explorer', 'Interactive Card Deck', 'Concierge Funnel'],
       poster: 'images/showcase-greece.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.40.03_c90e91d4.mp4',
+      video: 'videos/hd/greece-islands-hd.mp4',
       featured: false,
       metric: '5 island guides · Private route builder',
       summary:
@@ -97,7 +97,7 @@
       categoryLabel: 'Commerce & Luxury',
       tags: ['E-Commerce Storefront', 'Material Atelier', 'Quick-View Cart'],
       poster: 'images/showcase-kova.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.40.16_f9ee9559.mp4',
+      video: 'videos/hd/kova-apparel-hd.mp4',
       featured: false,
       metric: 'Dynamic garment stage · Spec-backed trust',
       summary:
@@ -117,7 +117,7 @@
       categoryLabel: 'Travel & Wellness',
       tags: ['Direct Reservations', 'Interactive Facility Map', 'Live Pricing'],
       poster: 'images/showcase-maren.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.40.23_c22abbcc.mp4',
+      video: 'videos/hd/maren-thermal-hd.mp4',
       featured: false,
       metric: 'Hotspot tour · Instant session total',
       summary:
@@ -137,7 +137,7 @@
       categoryLabel: 'Hospitality & Food',
       tags: ['Custom Bowl Builder', 'Recipe Transparency', 'Catering Lead Gen'],
       poster: 'images/showcase-salad.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.37.25_7126a394.mp4',
+      video: 'videos/hd/salad-kitchen-hd.mp4',
       featured: false,
       metric: 'Live bowl customizer · B2B catering funnel',
       summary:
@@ -157,7 +157,7 @@
       categoryLabel: 'Hospitality & Food',
       tags: ['D2C E-Commerce', 'Flavor Switcher', 'Event Gift Boxes'],
       poster: 'images/showcase-creamy.jpg',
-      video: '/assets/aistudio/WhatsApp_Video_2026-12-01_at_22.40.08_bbfbfdcd.mp4',
+      video: 'videos/hd/creamy-creamery-hd.mp4',
       featured: false,
       metric: '5 signature flavors · Custom pint boxes',
       summary:
@@ -272,6 +272,240 @@
     return (((base + delta) % totalSlides) + totalSlides) % totalSlides;
   }
 
+  var SERVICES = [
+    {
+      id: 'ai-systems',
+      num: '01',
+      kicker: 'Cloudflare · MCP · Databases',
+      title: 'AI Systems & Autonomous Agents',
+      summary:
+        'Full-stack AI products, custom agents, and Cloudflare MCP tool servers wired into hardened PostgreSQL and Redis backends so core operations run 24/7.',
+      deliverable: 'Production AI workflows without hiring a bloated dev team',
+      inquiryFocus: 'End-to-End AI Systems & Agents',
+    },
+    {
+      id: 'token-optimization',
+      num: '02',
+      kicker: 'Multi-Model · Context Control',
+      title: 'AI Cost & Prompt Optimization',
+      summary:
+        'Structured prompt engineering, cross-session memory management, and smart model routing across Gemini, Claude, OpenAI, DeepSeek, Kimi, and Grok.',
+      deliverable: 'Higher accuracy paired with noticeably lower monthly API bills',
+      inquiryFocus: 'Lower AI Operating & Token Costs',
+    },
+    {
+      id: 'youtube-social',
+      num: '03',
+      kicker: 'YouTube · Vertex AI · Hugging Face',
+      title: 'YouTube & Social Automation Engines',
+      summary:
+        'End-to-end automated video production lines, fresh AI image generation per post, campaign organization in spreadsheets, and bots that schedule and publish nonstop.',
+      deliverable: 'A consistent media and channel engine running on autopilot',
+      inquiryFocus: 'Automated Video & Social Media Engine',
+    },
+    {
+      id: 'websites-webapps',
+      num: '04',
+      kicker: 'Websites · SaaS · Full-Stack Apps',
+      title: 'Websites & Custom Web Applications',
+      summary:
+        'High-converting brand storefronts, booking platforms, and custom web applications designed, built, hosted, and secured from concept to live launch.',
+      deliverable: 'Fast, responsive digital products built to convert buyers',
+      inquiryFocus: 'High-Converting Website, Hosting & SEO',
+    },
+    {
+      id: 'seo-search',
+      num: '05',
+      kicker: 'Search Console · Google Profile',
+      title: 'Technical SEO & Online Dominance',
+      summary:
+        'Site speed tuning, clean semantic architecture, Google Search Console indexing, and Google Business Profile optimization so buyers find you first.',
+      deliverable: 'Higher search rankings and steady inbound customer leads',
+      inquiryFocus: 'High-Converting Website, Hosting & SEO',
+    },
+    {
+      id: 'cloud-security',
+      num: '06',
+      kicker: 'GCP · Azure · Cloudflare WAF',
+      title: 'Cloud Architecture & Security Hardening',
+      summary:
+        'Zero-trust API boundaries, cloud deployments on Google Cloud, Microsoft Azure, and Cloudflare Edge, plus automated monitoring and database tuning.',
+      deliverable: 'Sub-10 ms responsiveness and rock-solid production uptime',
+      inquiryFocus: 'Full AI + Web Growth Stack',
+    },
+  ];
+
+  var TOOL_CATEGORIES = [
+    { id: 'all', label: 'All Tools' },
+    { id: 'ai', label: 'AI & Models' },
+    { id: 'cloud', label: 'Cloud & Data' },
+    { id: 'dev', label: 'Code & IDEs' },
+    { id: 'ops', label: 'Ops & Growth' },
+  ];
+
+  var TOOLS = [
+    { id: 'google-ai-studio', name: 'Google AI Studio', category: 'ai', icon: 'images/tools/google-ai-studio.svg', role: 'Rapid multimodal AI prototyping & prompt tuning', accent: '#4285F4', rot: -7, dx: -6, dy: -4 },
+    { id: 'google-vertex-ai', name: 'Google Vertex AI', category: 'ai', icon: 'images/tools/google-vertex-ai.svg', role: 'Production AI video & enterprise ML pipelines', accent: '#1A73E8', rot: 6, dx: 8, dy: 5 },
+    { id: 'gemini', name: 'Gemini', category: 'ai', icon: 'images/tools/gemini.svg', role: 'Multimodal reasoning, vision & agent orchestration', accent: '#4E82EE', rot: -4, dx: 2, dy: -8 },
+    { id: 'claude', name: 'Claude', category: 'ai', icon: 'images/tools/claude.svg', role: 'High-precision reasoning, writing & MCP workflows', accent: '#D97757', rot: 8, dx: -5, dy: 6 },
+    { id: 'openai', name: 'OpenAI', category: 'ai', icon: 'images/tools/openai.svg', role: 'GPT model pipelines, structured outputs & audio', accent: '#10A37F', rot: -9, dx: 6, dy: -3 },
+    { id: 'deepseek', name: 'DeepSeek', category: 'ai', icon: 'images/tools/deepseek.svg', role: 'High-efficiency low-cost reasoning & API routing', accent: '#4D6BFE', rot: 5, dx: -8, dy: 4 },
+    { id: 'kimi', name: 'Kimi', category: 'ai', icon: 'images/tools/kimi.svg', role: 'Long-context document analysis & research agents', accent: '#1F2937', rot: -6, dx: 5, dy: -6 },
+    { id: 'grok', name: 'Grok', category: 'ai', icon: 'images/tools/grok.svg', role: 'Real-time signal synthesis & MCP memory clients', accent: '#111827', rot: 7, dx: -3, dy: 8 },
+    { id: 'huggingface', name: 'Hugging Face', category: 'ai', icon: 'images/tools/huggingface.svg', role: 'Open-source video, image & inference model pipelines', accent: '#FF9D00', rot: -5, dx: 7, dy: -5 },
+    { id: 'google-cloud', name: 'Google Cloud (GCP)', category: 'cloud', icon: 'images/tools/google-cloud.svg', role: 'Scalable cloud compute, storage & managed APIs', accent: '#4285F4', rot: 9, dx: -6, dy: 3 },
+    { id: 'microsoft-azure', name: 'Microsoft Azure', category: 'cloud', icon: 'images/tools/microsoft-azure.svg', role: 'Enterprise cloud hosting, identity & AI services', accent: '#0078D4', rot: -8, dx: 4, dy: -7 },
+    { id: 'cloudflare', name: 'Cloudflare & MCP', category: 'cloud', icon: 'images/tools/cloudflare.svg', role: 'Global Workers, DNS, WAF security & MCP servers', accent: '#F38020', rot: 4, dx: -7, dy: 6 },
+    { id: 'postgresql', name: 'PostgreSQL', category: 'cloud', icon: 'images/tools/postgresql.svg', role: 'High-speed colocated relational database design', accent: '#4169E1', rot: -7, dx: 8, dy: -2 },
+    { id: 'redis', name: 'Redis', category: 'cloud', icon: 'images/tools/redis.svg', role: 'Sub-10 ms caching, queues & session state', accent: '#DC382D', rot: 6, dx: -4, dy: 7 },
+    { id: 'docker', name: 'Docker', category: 'cloud', icon: 'images/tools/docker.svg', role: 'Reproducible containerized deployments & pipelines', accent: '#2496ED', rot: -3, dx: 6, dy: -6 },
+    { id: 'cursor', name: 'Cursor', category: 'dev', icon: 'images/tools/cursor.svg', role: 'AI-accelerated full-stack architecture & shipping', accent: '#141414', rot: 8, dx: -5, dy: 4 },
+    { id: 'claude-code', name: 'Claude Code', category: 'dev', icon: 'images/tools/claude-code.svg', role: 'Autonomous terminal engineering & codebase automation', accent: '#D97757', rot: -9, dx: 7, dy: -4 },
+    { id: 'antigravity', name: 'Antigravity', category: 'dev', icon: 'images/tools/antigravity.svg', role: 'Agentic development workspace & rapid iteration', accent: '#4285F4', rot: 5, dx: -6, dy: 8 },
+    { id: 'vscode', name: 'VS Code', category: 'dev', icon: 'images/tools/vscode.svg', role: 'Precision code editing, debugging & extensions', accent: '#007ACC', rot: -6, dx: 4, dy: -5 },
+    { id: 'github', name: 'GitHub', category: 'dev', icon: 'images/tools/github.svg', role: 'Version control, CI/CD pipelines & release safety', accent: '#181717', rot: 7, dx: -8, dy: 3 },
+    { id: 'youtube', name: 'YouTube', category: 'ops', icon: 'images/tools/youtube.svg', role: 'Automated video publishing & channel growth lines', accent: '#FF0000', rot: -8, dx: 5, dy: -7 },
+    { id: 'google-sheets', name: 'Google Sheets', category: 'ops', icon: 'images/tools/google-sheets.svg', role: 'Campaign trackers, content queues & live ops data', accent: '#0F9D58', rot: 6, dx: -4, dy: 5 },
+    { id: 'slack', name: 'Slack', category: 'ops', icon: 'images/tools/slack.svg', role: 'Real-time client sync, alerts & automated bot feeds', accent: '#E01E5A', rot: -4, dx: 6, dy: -3 },
+    { id: 'jira', name: 'Jira', category: 'ops', icon: 'images/tools/jira.svg', role: 'Milestone tracking, sprint clarity & delivery QA', accent: '#0052CC', rot: 8, dx: -6, dy: 6 },
+    { id: 'google-search-console', name: 'Search Console', category: 'ops', icon: 'images/tools/google-search-console.svg', role: 'Technical SEO indexing, queries & organic growth', accent: '#458CF5', rot: -6, dx: 5, dy: -4 },
+  ];
+
+  var WHY_WORK_WITH_ME = [
+    {
+      num: '01',
+      label: 'Single Point of Ownership',
+      title: 'One partner instead of four disconnected freelancers',
+      copy: 'Most founders lose weeks translating between an AI script writer, a web designer, an SEO person, and a cloud engineer. I architect and ship the entire chain myself so every layer works together from day one.',
+    },
+    {
+      num: '02',
+      label: 'Built Around ROI',
+      title: 'Every line of code maps to time saved or revenue won',
+      copy: 'I do not build flashy demos that break in week two. Whether it is a YouTube automation pipeline, a token-lean AI workflow, or a customer-facing storefront, the architecture is built for daily production load.',
+    },
+    {
+      num: '03',
+      label: 'Zero Lock-In',
+      title: 'You own your cloud, your databases, and your code',
+      copy: 'Everything deploys cleanly onto your own Cloudflare, Google Cloud, Azure, or GitHub accounts with clear handoff documentation, automated tests, and zero dependency on inflated monthly retainers.',
+    },
+    {
+      num: '04',
+      label: 'Speed & Clarity',
+      title: 'Fast shipping with straight, no-jargon communication',
+      copy: 'You get direct partner access, plain-English architecture updates, and rapid delivery cycles so you see working software and live automations in weeks rather than quarters.',
+    },
+  ];
+
+  var CLIENT_REVIEWS = [
+    {
+      id: 'jefta',
+      name: 'Jefta',
+      initials: 'JF',
+      projectType: 'YouTube Automation Pipeline',
+      category: 'automation',
+      outcome: 'Hands-free video production & publishing line',
+      quote:
+        'Agu Chiedozie Victor built our entire YouTube automation line from scratch and turned a slow manual workflow into a reliable system that runs like clockwork. Every step from asset generation to publishing works cleanly, and I could not be happier with the result.',
+    },
+    {
+      id: 'emmanuel',
+      name: 'Emmanuel',
+      initials: 'EM',
+      projectType: 'YouTube Automation Engine',
+      category: 'automation',
+      outcome: 'Consistent automated content pipeline',
+      quote:
+        'Working with Victor on my YouTube automation system was one of the best investments I have made. He understood the exact workflow I needed, shipped it faster than expected, and delivered a setup that I genuinely love using every single week.',
+    },
+    {
+      id: 'victor',
+      name: 'Victor',
+      initials: 'VC',
+      projectType: 'Custom Web Application',
+      category: 'web',
+      outcome: 'Production-ready full-stack web application',
+      quote:
+        'Victor helped me take my web application from concept to a fast, rock-solid product. He handled both the user experience and the backend architecture with real discipline, catching edge cases early and delivering an app that feels effortless to use.',
+    },
+    {
+      id: 'kesta',
+      name: 'Kesta',
+      initials: 'KS',
+      projectType: 'Beauty Brand Website',
+      category: 'web',
+      outcome: 'High-converting beauty storefront & launch',
+      quote:
+        'My beauty website came out even better than I pictured. He gave the brand a clean, luxurious look that loads fast on phones and makes it simple for customers to browse and reach out. Clients started complimenting the site on day one.',
+    },
+    {
+      id: 'stephen',
+      name: 'Stephen',
+      initials: 'ST',
+      projectType: 'Business Website',
+      category: 'web',
+      outcome: 'Fast, search-ready digital storefront',
+      quote:
+        'Agu Chiedozie Victor designed and built my website with serious attention to detail. Everything looks sharp, loads quickly, and communicates what my business does clearly. Communication was smooth from start to launch, and I am thrilled with the final site.',
+    },
+    {
+      id: 'jennifer',
+      name: 'Jennifer',
+      initials: 'JN',
+      projectType: 'Custom Brand Website',
+      category: 'web',
+      outcome: 'Modern responsive website built to convert',
+      quote:
+        'Victor turned my ideas into a polished, modern website without any of the usual back-and-forth headaches. He listened carefully, made smart layout recommendations, and delivered a site that looks professional on both desktop and mobile.',
+    },
+    {
+      id: 'michael',
+      name: 'Michael',
+      initials: 'MC',
+      projectType: 'Digital Platform & Automation',
+      category: 'automation',
+      outcome: 'Streamlined operations & reliable delivery',
+      quote:
+        'What sets Victor apart is how reliably he executes. He thinks like a business partner, spots bottlenecks before they become problems, and ships clean systems on schedule. I would gladly work with him again on future builds.',
+    },
+  ];
+
+  function filterTools(tools, category) {
+    if (!Array.isArray(tools)) return [];
+    if (!category || category === 'all') return tools.slice();
+    return tools.filter(function (tool) {
+      return tool.category === category;
+    });
+  }
+
+  function filterReviews(reviews, category) {
+    if (!Array.isArray(reviews)) return [];
+    if (!category || category === 'all') return reviews.slice();
+    return reviews.filter(function (rev) {
+      return rev.category === category;
+    });
+  }
+
+  function generateScatterTransforms(tools, seed) {
+    if (!Array.isArray(tools)) return [];
+    var s = typeof seed === 'number' && !Number.isNaN(seed) ? seed : 1;
+    return tools.map(function (tool, idx) {
+      var hash = Math.sin((idx + 1) * 12.9898 + s * 78.233) * 43758.5453;
+      var frac1 = hash - Math.floor(hash);
+      var hash2 = Math.sin((idx + 1) * 39.346 + s * 11.135) * 24634.6345;
+      var frac2 = hash2 - Math.floor(hash2);
+      var hash3 = Math.sin((idx + 1) * 73.156 + s * 51.721) * 19283.7465;
+      var frac3 = hash3 - Math.floor(hash3);
+      return {
+        id: tool.id,
+        rot: Math.round((frac1 * 20 - 10) * 10) / 10,
+        dx: Math.round(frac2 * 18 - 9),
+        dy: Math.round(frac3 * 16 - 8),
+      };
+    });
+  }
+
   function computeWordRevealCount(progress, totalWords) {
     if (!totalWords || totalWords <= 0) return 0;
     var p = clamp01(progress);
@@ -282,8 +516,16 @@
     PROJECTS: PROJECTS,
     CATEGORIES: CATEGORIES,
     HERO_SLIDES: HERO_SLIDES,
+    SERVICES: SERVICES,
+    TOOL_CATEGORIES: TOOL_CATEGORIES,
+    TOOLS: TOOLS,
+    WHY_WORK_WITH_ME: WHY_WORK_WITH_ME,
+    CLIENT_REVIEWS: CLIENT_REVIEWS,
     filterProjects: filterProjects,
     getCategoryCounts: getCategoryCounts,
+    filterTools: filterTools,
+    filterReviews: filterReviews,
+    generateScatterTransforms: generateScatterTransforms,
     validateInquiry: validateInquiry,
     clamp01: clamp01,
     computeTrackProgress: computeTrackProgress,

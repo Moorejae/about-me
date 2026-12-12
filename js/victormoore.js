@@ -702,9 +702,357 @@
     }
   }
 
+  /* ---------- Services Section ---------- */
+  function initServices() {
+    var gridEl = document.getElementById('services-grid');
+    var services = logic.SERVICES || [];
+    if (!gridEl || !services.length) return;
+
+    gridEl.innerHTML = services
+      .map(function (svc) {
+        return (
+          '<article class="service-card">' +
+          '<div class="service-card-top">' +
+          '<span class="service-num">' + escapeHtml(svc.num) + '</span>' +
+          '<span class="service-kicker">' + escapeHtml(svc.kicker) + '</span>' +
+          '</div>' +
+          '<h3 class="service-title">' + escapeHtml(svc.title) + '</h3>' +
+          '<p class="service-summary">' + escapeHtml(svc.summary) + '</p>' +
+          '<div class="service-footer">' +
+          '<span class="service-deliverable">' + escapeHtml(svc.deliverable) + '</span>' +
+          '<button type="button" class="service-inquire-btn" data-service-focus="' + escapeHtml(svc.inquiryFocus) + '">' +
+          'Start this service →' +
+          '</button>' +
+          '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    gridEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-service-focus]');
+      if (!btn) return;
+      var focusVal = btn.getAttribute('data-service-focus');
+      var focusSelect = document.getElementById('inquiry-focus');
+      var targetSec = document.getElementById('start-project');
+      if (focusSelect && focusVal) {
+        focusSelect.value = focusVal;
+      }
+      if (targetSec) {
+        targetSec.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      var nameInput = document.getElementById('inquiry-name');
+      if (nameInput) {
+        window.setTimeout(function () {
+          nameInput.focus({ preventScroll: true });
+        }, 350);
+      }
+    });
+  }
+
+  /* ---------- Interactive Scattered Lego Toolbox ---------- */
+  function initToolbox() {
+    var trayEl = document.getElementById('toolbox-tray');
+    var filtersEl = document.getElementById('toolbox-filters');
+    var rescatterBtn = document.getElementById('toolbox-rescatter');
+    var tidyBtn = document.getElementById('toolbox-tidy');
+    var activeNameEl = document.getElementById('toolbox-active-name');
+    var activeRoleEl = document.getElementById('toolbox-active-role');
+
+    var tools = logic.TOOLS || [];
+    var categories = logic.TOOL_CATEGORIES || [];
+    if (!trayEl || !tools.length) return;
+
+    var activeCategory = 'all';
+    var isTidy = false;
+    var scatterSeed = 1;
+    var pinnedToolId = null;
+
+    function setReadout(tool) {
+      if (!activeNameEl || !activeRoleEl) return;
+      if (!tool) {
+        activeNameEl.textContent = 'Hover or tap any piece';
+        activeRoleEl.textContent = 'All ' + tools.length + ' AI, cloud, coding, and growth tools ready for production.';
+        return;
+      }
+      activeNameEl.textContent = tool.name;
+      activeRoleEl.textContent = tool.role;
+    }
+
+    function renderToolFilters() {
+      if (!filtersEl) return;
+      filtersEl.innerHTML = categories
+        .map(function (cat) {
+          var isSelected = cat.id === activeCategory;
+          return (
+            '<button type="button" class="toolbox-filter-btn' +
+            (isSelected ? ' is-active' : '') +
+            '" data-tool-cat="' +
+            cat.id +
+            '" aria-pressed="' +
+            (isSelected ? 'true' : 'false') +
+            '">' +
+            escapeHtml(cat.label) +
+            '</button>'
+          );
+        })
+        .join('');
+    }
+
+    function renderBricks() {
+      trayEl.innerHTML = tools
+        .map(function (tool) {
+          return (
+            '<div class="lego-slot">' +
+            '<button type="button" class="lego-brick" data-tool-id="' +
+            escapeHtml(tool.id) +
+            '" data-tool-category="' +
+            escapeHtml(tool.category) +
+            '" style="--brick-rot:' +
+            tool.rot +
+            'deg;--brick-dx:' +
+            tool.dx +
+            'px;--brick-dy:' +
+            tool.dy +
+            'px;--brick-accent:' +
+            tool.accent +
+            ';" aria-label="' +
+            escapeHtml(tool.name) +
+            ': ' +
+            escapeHtml(tool.role) +
+            '">' +
+            '<span class="lego-studs" aria-hidden="true"><span></span><span></span></span>' +
+            '<span class="lego-face">' +
+            '<img class="lego-icon" src="' +
+            escapeHtml(tool.icon) +
+            '" alt="' +
+            escapeHtml(tool.name) +
+            '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+            '</span>' +
+            '<span class="lego-tooltip" role="tooltip">' +
+            escapeHtml(tool.name) +
+            '</span>' +
+            '</button>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    function applyFilterState() {
+      var bricks = trayEl.querySelectorAll('.lego-brick');
+      bricks.forEach(function (brick) {
+        var cat = brick.getAttribute('data-tool-category');
+        var matches = activeCategory === 'all' || cat === activeCategory;
+        brick.classList.toggle('is-dimmed', !matches);
+      });
+    }
+
+    function syncPinnedClass() {
+      var bricks = trayEl.querySelectorAll('.lego-brick');
+      bricks.forEach(function (brick) {
+        var id = brick.getAttribute('data-tool-id');
+        brick.classList.toggle('is-pinned', id === pinnedToolId);
+      });
+    }
+
+    renderToolFilters();
+    renderBricks();
+
+    if (filtersEl) {
+      filtersEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tool-cat]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-tool-cat') || 'all';
+        renderToolFilters();
+        applyFilterState();
+      });
+    }
+
+    if (rescatterBtn) {
+      rescatterBtn.addEventListener('click', function () {
+        scatterSeed += 1;
+        isTidy = false;
+        trayEl.classList.remove('is-tidy');
+        if (tidyBtn) {
+          tidyBtn.classList.remove('is-active');
+          tidyBtn.setAttribute('aria-pressed', 'false');
+        }
+        var transforms = logic.generateScatterTransforms(tools, scatterSeed);
+        var map = {};
+        transforms.forEach(function (t) {
+          map[t.id] = t;
+        });
+        trayEl.querySelectorAll('.lego-brick').forEach(function (brick) {
+          var id = brick.getAttribute('data-tool-id');
+          var t = map[id];
+          if (t) {
+            brick.style.setProperty('--brick-rot', t.rot + 'deg');
+            brick.style.setProperty('--brick-dx', t.dx + 'px');
+            brick.style.setProperty('--brick-dy', t.dy + 'px');
+          }
+        });
+      });
+    }
+
+    if (tidyBtn) {
+      tidyBtn.addEventListener('click', function () {
+        isTidy = !isTidy;
+        trayEl.classList.toggle('is-tidy', isTidy);
+        tidyBtn.classList.toggle('is-active', isTidy);
+        tidyBtn.setAttribute('aria-pressed', isTidy ? 'true' : 'false');
+      });
+    }
+
+    trayEl.addEventListener('mouseover', function (e) {
+      var brick = e.target.closest('.lego-brick');
+      if (!brick) return;
+      var id = brick.getAttribute('data-tool-id');
+      var tool = tools.find(function (t) {
+        return t.id === id;
+      });
+      if (tool) setReadout(tool);
+    });
+
+    trayEl.addEventListener('focusin', function (e) {
+      var brick = e.target.closest('.lego-brick');
+      if (!brick) return;
+      var id = brick.getAttribute('data-tool-id');
+      var tool = tools.find(function (t) {
+        return t.id === id;
+      });
+      if (tool) setReadout(tool);
+    });
+
+    trayEl.addEventListener('mouseleave', function () {
+      if (pinnedToolId) {
+        var pinned = tools.find(function (t) {
+          return t.id === pinnedToolId;
+        });
+        setReadout(pinned || null);
+      } else {
+        setReadout(null);
+      }
+    });
+
+    trayEl.addEventListener('click', function (e) {
+      var brick = e.target.closest('.lego-brick');
+      if (!brick) return;
+      var id = brick.getAttribute('data-tool-id');
+      pinnedToolId = pinnedToolId === id ? null : id;
+      syncPinnedClass();
+      var tool = tools.find(function (t) {
+        return t.id === pinnedToolId;
+      });
+      setReadout(tool || null);
+    });
+  }
+
+  /* ---------- Why Work With Me ---------- */
+  function initWhyWorkWithMe() {
+    var gridEl = document.getElementById('why-grid');
+    var items = logic.WHY_WORK_WITH_ME || [];
+    if (!gridEl || !items.length) return;
+
+    gridEl.innerHTML = items
+      .map(function (item) {
+        return (
+          '<article class="why-card">' +
+          '<div class="why-card-head">' +
+          '<span class="why-num">' + escapeHtml(item.num) + '</span>' +
+          '<span class="why-label">' + escapeHtml(item.label) + '</span>' +
+          '</div>' +
+          '<h3 class="why-card-title">' + escapeHtml(item.title) + '</h3>' +
+          '<p class="why-card-copy">' + escapeHtml(item.copy) + '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  /* ---------- Client Reviews ---------- */
+  function initClientReviews() {
+    var gridEl = document.getElementById('reviews-grid');
+    var filtersEl = document.getElementById('reviews-filters');
+    var reviews = logic.CLIENT_REVIEWS || [];
+    if (!gridEl || !reviews.length) return;
+
+    var activeFilter = 'all';
+    var filterTabs = [
+      { id: 'all', label: 'All Reviews', count: reviews.length },
+      { id: 'automation', label: 'YouTube & Automation', count: logic.filterReviews(reviews, 'automation').length },
+      { id: 'web', label: 'Websites & Web Apps', count: logic.filterReviews(reviews, 'web').length },
+    ];
+
+    function renderReviewFilters() {
+      if (!filtersEl) return;
+      filtersEl.innerHTML = filterTabs
+        .map(function (tab) {
+          var isSelected = tab.id === activeFilter;
+          return (
+            '<button type="button" class="reviews-filter-btn' +
+            (isSelected ? ' is-active' : '') +
+            '" data-review-filter="' +
+            tab.id +
+            '" aria-pressed="' +
+            (isSelected ? 'true' : 'false') +
+            '">' +
+            escapeHtml(tab.label) +
+            ' (' +
+            tab.count +
+            ')</button>'
+          );
+        })
+        .join('');
+    }
+
+    function renderReviews() {
+      var visible = logic.filterReviews(reviews, activeFilter);
+      gridEl.setAttribute('data-count', String(visible.length));
+      gridEl.innerHTML = visible
+        .map(function (rev) {
+          return (
+            '<article class="review-card">' +
+            '<div class="review-meta-top">' +
+            '<span class="review-project-type">' + escapeHtml(rev.projectType) + '</span>' +
+            '<span class="review-sep" aria-hidden="true">·</span>' +
+            '<span class="review-outcome">' + escapeHtml(rev.outcome) + '</span>' +
+            '</div>' +
+            '<blockquote class="review-quote">“' + escapeHtml(rev.quote) + '”</blockquote>' +
+            '<div class="review-author">' +
+            '<span class="review-avatar" aria-hidden="true">' + escapeHtml(rev.initials) + '</span>' +
+            '<div>' +
+            '<strong class="review-name">' + escapeHtml(rev.name) + '</strong>' +
+            '<span class="review-role">Client · ' + escapeHtml(rev.projectType) + '</span>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        })
+        .join('');
+    }
+
+    renderReviewFilters();
+    renderReviews();
+
+    if (filtersEl) {
+      filtersEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-review-filter]');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-review-filter') || 'all';
+        renderReviewFilters();
+        renderReviews();
+      });
+    }
+  }
+
   /* ---------- Initialize ---------- */
   renderFilters();
   renderSystemsList();
+  initServices();
+  initToolbox();
+  initWhyWorkWithMe();
+  initClientReviews();
   runScrollEffects();
   initHeroRotator();
 })();

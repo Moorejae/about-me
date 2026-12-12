@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Google AI Studio">
+    <defs>
+      <linearGradient id="gais" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4285F4"/>
+        <stop offset="45%" stop-color="#8B6DF5"/>
+        <stop offset="100%" stop-color="#34A853"/>
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#gais)" fill-opacity="0.14" stroke="url(#gais)" stroke-width="2.6"/>
+    <path d="M24 11.5C24.8 18.2 29.8 23.2 36.5 24C29.8 24.8 24.8 29.8 24 36.5C23.2 29.8 18.2 24.8 11.5 24C18.2 23.2 23.2 18.2 24 11.5Z" fill="url(#gais)"/>
+    <circle cx="35.5" cy="13.5" r="2.6" fill="#FBBC05"/>
+  </svg>
