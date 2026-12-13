@@ -14,6 +14,8 @@
       domain: 'rezmo.online',
       liveUrl: 'https://rezmo.online',
       liveLabel: 'Visit rezmo.online ↗',
+      buildType: 'live-product',
+      buildTypeLabel: 'Live Product',
       category: 'ai-cloud',
       categoryLabel: 'AI & Cloud',
       tags: ['AI Memory Layer', 'Cloudflare MCP', 'Full-Stack SaaS'],
@@ -38,7 +40,9 @@
       title: 'Veloce Motors',
       domain: 'Luxury Automotive Showroom',
       liveUrl: 'https://ai.studio/apps/7b528ad6-437a-492b-8634-231eab5cb7a3',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'commerce-luxury',
       categoryLabel: 'Commerce & Luxury',
       tags: ['Interactive Showroom', 'Financing Engine', 'Concierge Booking'],
@@ -63,7 +67,9 @@
       title: 'Glacé Atelier',
       domain: 'Ceremonial Matcha & Café',
       liveUrl: 'https://ai.studio/apps/4729943b-e904-440e-b583-591539b34dbf',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'hospitality-food',
       categoryLabel: 'Hospitality & Food',
       tags: ['Digital Flagship', 'Artisanal Menu', 'Express Pickup'],
@@ -88,7 +94,9 @@
       title: 'Greece Islands',
       domain: 'Aegean Travel & Concierge',
       liveUrl: 'https://ai.studio/apps/af8d0c9c-7dcf-4dc9-8f63-c6a936e1b1f7',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'travel-wellness',
       categoryLabel: 'Travel & Wellness',
       tags: ['Destination Explorer', 'Interactive Card Deck', 'Concierge Funnel'],
@@ -113,7 +121,9 @@
       title: 'KOVA Apparel',
       domain: 'Technical Outerwear Commerce',
       liveUrl: 'https://ai.studio/apps/d2f27ac2-7aa7-4034-9e24-f4adea8ea08e?fullscreenApplet=true',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'commerce-luxury',
       categoryLabel: 'Commerce & Luxury',
       tags: ['E-Commerce Storefront', 'Material Atelier', 'Quick-View Cart'],
@@ -138,7 +148,9 @@
       title: 'Maren Thermal House',
       domain: 'Architectural Spa & Sanctuary',
       liveUrl: 'https://ai.studio/apps/8ea7a7ff-b7e4-41de-97ce-760aa103204f?fullscreenApplet=true',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'travel-wellness',
       categoryLabel: 'Travel & Wellness',
       tags: ['Direct Reservations', 'Interactive Facility Map', 'Live Pricing'],
@@ -163,7 +175,9 @@
       title: 'Salad Kitchen',
       domain: 'Gourmet Bowl Ordering & Catering',
       liveUrl: 'https://ai.studio/apps/67e8bb56-76a7-4a0c-8714-4da914771b2a?fullscreenApplet=true',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'hospitality-food',
       categoryLabel: 'Hospitality & Food',
       tags: ['Custom Bowl Builder', 'Recipe Transparency', 'Catering Lead Gen'],
@@ -188,7 +202,9 @@
       title: 'Creamy Creamery',
       domain: 'Artisanal Swedish Ice Cream D2C',
       liveUrl: 'https://ai.studio/apps/24628244-470e-4597-9647-fd278afd50c6?fullscreenApplet=true',
-      liveLabel: 'Open Live App ↗',
+      liveLabel: 'Open Concept App ↗',
+      buildType: 'concept-demo',
+      buildTypeLabel: 'Concept Demo',
       category: 'hospitality-food',
       categoryLabel: 'Hospitality & Food',
       tags: ['D2C E-Commerce', 'Flavor Switcher', 'Event Gift Boxes'],
@@ -257,12 +273,69 @@
     });
   }
 
+  var CLIENT_ENGAGEMENTS = [
+    {
+      id: 'client-yt-lines',
+      client: 'Jephter & Emmanuel',
+      badge: 'Client Work',
+      title: 'Automated YouTube Production Lines',
+      deliverable: 'End-to-end Vertex AI & Hugging Face video generation, spreadsheet queues, and scheduled publishing.',
+      outcome: '14+ automated uploads / wk',
+      reviewAnchor: '#client-reviews',
+    },
+    {
+      id: 'client-webapp',
+      client: 'Victor',
+      badge: 'Client Work',
+      title: 'Full-Stack Custom Web Application',
+      deliverable: 'Complete product UX, hardened backend APIs, and production deployment engineered from concept to launch.',
+      outcome: 'Shipped on schedule, zero handoff gaps',
+      reviewAnchor: '#client-reviews',
+    },
+    {
+      id: 'client-websites',
+      client: 'Kesta, Stephen & Jennifer',
+      badge: 'Client Work',
+      title: 'High-Converting Brand & Business Sites',
+      deliverable: 'Mobile-first beauty and commercial storefronts tuned for speed, technical SEO, and direct buyer inquiries.',
+      outcome: '3 live commercial sites launched',
+      reviewAnchor: '#client-reviews',
+    },
+    {
+      id: 'client-ops',
+      client: 'Michael',
+      badge: 'Client Work',
+      title: 'Digital Platform & Workflow Automation',
+      deliverable: 'Operational bottleneck elimination, automated workflows, and resilient cloud systems built for daily load.',
+      outcome: '24/7 reliable execution',
+      reviewAnchor: '#client-reviews',
+    },
+  ];
+
+  var PROOF_SUMMARY = [
+    { value: '5.0 / 5', label: 'Client Rating', sub: 'Across all 7 named deliveries' },
+    { value: '7+', label: 'Client Systems Shipped', sub: 'YouTube lines, web apps & sites' },
+    { value: '14+ / wk', label: 'Live Content Output', sub: 'Automated client media pipelines' },
+    { value: '100%', label: 'On-Schedule Delivery', sub: 'Full code & cloud ownership' },
+  ];
+
   function getCategoryCounts(projects) {
     var counts = { all: 0 };
     if (!Array.isArray(projects)) return counts;
     counts.all = projects.length;
     projects.forEach(function (item) {
       counts[item.category] = (counts[item.category] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function getBuildTypeCounts(projects) {
+    var counts = { 'live-product': 0, 'concept-demo': 0, 'client-work': CLIENT_ENGAGEMENTS.length };
+    if (!Array.isArray(projects)) return counts;
+    projects.forEach(function (item) {
+      if (item.buildType) {
+        counts[item.buildType] = (counts[item.buildType] || 0) + 1;
+      }
     });
     return counts;
   }
@@ -586,6 +659,8 @@
   return {
     PROJECTS: PROJECTS,
     IMPACT_METRICS: IMPACT_METRICS,
+    CLIENT_ENGAGEMENTS: CLIENT_ENGAGEMENTS,
+    PROOF_SUMMARY: PROOF_SUMMARY,
     CATEGORIES: CATEGORIES,
     HERO_SLIDES: HERO_SLIDES,
     SERVICES: SERVICES,
@@ -595,6 +670,7 @@
     CLIENT_REVIEWS: CLIENT_REVIEWS,
     filterProjects: filterProjects,
     getCategoryCounts: getCategoryCounts,
+    getBuildTypeCounts: getBuildTypeCounts,
     filterTools: filterTools,
     filterReviews: filterReviews,
     generateScatterTransforms: generateScatterTransforms,

@@ -36,6 +36,7 @@
   var stageVideoEl = document.getElementById('stage-video');
   var stageTitleEl = document.getElementById('stage-title');
   var stageMetaEl = document.getElementById('stage-meta');
+  var stageTypeBadgeEl = document.getElementById('stage-type-badge');
   var stageMetricEl = document.getElementById('stage-metric');
   var stageLiveLinkEl = document.getElementById('stage-live-link');
 
@@ -47,6 +48,7 @@
   var modalBackdropEl = document.getElementById('walkthrough-modal');
   var modalCloseEl = document.getElementById('modal-close');
   var modalTitleEl = document.getElementById('modal-title');
+  var modalTypeBadgeEl = document.getElementById('modal-type-badge');
   var modalMetaEl = document.getElementById('modal-meta');
   var modalVideoEl = document.getElementById('modal-video');
   var modalSummaryEl = document.getElementById('modal-summary');
@@ -103,13 +105,18 @@
     stagePosterEl.alt = project.title + ' (' + project.domain + ')';
     stageTitleEl.textContent = project.title;
     stageMetaEl.textContent = project.domain;
+    if (stageTypeBadgeEl) {
+      var isLive = project.buildType === 'live-product';
+      stageTypeBadgeEl.textContent = project.buildTypeLabel || (isLive ? 'Live Product' : 'Concept Demo');
+      stageTypeBadgeEl.className = 'stage-type-badge ' + (isLive ? 'is-live-product' : 'is-concept-demo');
+    }
     stageMetricEl.textContent = project.metric;
     stageOpenBtn.setAttribute('data-open-project', project.id);
     stageOpenBtn.setAttribute('aria-label', 'Watch walkthrough for ' + project.title);
 
     if (project.liveUrl) {
       stageLiveLinkEl.href = project.liveUrl;
-      stageLiveLinkEl.textContent = project.liveLabel || 'Open Live App ↗';
+      stageLiveLinkEl.textContent = project.liveLabel || 'Open Concept App ↗';
       stageLiveLinkEl.style.display = 'inline-flex';
     } else {
       stageLiveLinkEl.style.display = 'none';
@@ -155,12 +162,21 @@
 
         var isReadMoreOpen = Boolean(state.expandedReadMore[project.id]);
         var readMoreId = 'readmore-' + project.id;
+        var isLiveBuild = project.buildType === 'live-product';
+        var typeBadgeHtml =
+          '<span class="build-type-badge ' +
+          (isLiveBuild ? 'is-live-product' : 'is-concept-demo') +
+          '">' +
+          escapeHtml(project.buildTypeLabel || (isLiveBuild ? 'Live Product' : 'Concept Demo')) +
+          '</span>';
 
         return (
           '<article class="system-row' +
           (isActive ? ' is-active' : '') +
           '" data-project-id="' +
           escapeHtml(project.id) +
+          '" data-build-type="' +
+          escapeHtml(project.buildType || 'concept-demo') +
           '">' +
           '<button type="button" class="system-row-trigger" data-select-project="' +
           escapeHtml(project.id) +
@@ -173,8 +189,11 @@
           '<span class="system-row-name">' +
           escapeHtml(project.title) +
           '</span>' +
+          '<span class="system-row-meta-col">' +
+          typeBadgeHtml +
           '<span class="system-row-domain">' +
           escapeHtml(project.domain) +
+          '</span>' +
           '</span>' +
           '</button>' +
           '<div class="system-row-panel">' +
@@ -276,6 +295,11 @@
 
     state.modalProject = project;
     modalTitleEl.textContent = project.title + ' · ' + project.domain;
+    if (modalTypeBadgeEl) {
+      var isModalLive = project.buildType === 'live-product';
+      modalTypeBadgeEl.textContent = project.buildTypeLabel || (isModalLive ? 'Live Product' : 'Concept Demo');
+      modalTypeBadgeEl.className = 'build-type-badge ' + (isModalLive ? 'is-live-product' : 'is-concept-demo');
+    }
     modalMetaEl.textContent = project.tags.join(' · ');
     modalSummaryEl.textContent = project.summary;
     if (modalAboutSiteEl) modalAboutSiteEl.textContent = project.aboutSite || project.summary;
@@ -371,30 +395,7 @@
       kineticMarqueeEl.style.transform = 'translate3d(' + shiftX.toFixed(1) + 'px, 0, 0)';
     }
 
-    /* 4. Pinned Horizontal Services Track with Subtle 3D Tilt (Desktop > 1080px) */
-    if (pillarsShellEl && pillarsTrackEl && pillarCards.length && winW > 1080) {
-      var shellRect = pillarsShellEl.getBoundingClientRect();
-      var scrollable = pillarsShellEl.offsetHeight - winH;
-      var progress = logic.computeTrackProgress(shellRect.top, scrollable);
-      var maxTranslate = Math.max(0, pillarsTrackEl.scrollWidth - (pillarsTrackEl.parentElement.clientWidth || 720) + 12);
-      var currentX = -(progress * maxTranslate);
-
-      if (!reducedMotion) {
-        pillarsTrackEl.style.transform = 'translate3d(' + currentX.toFixed(1) + 'px, 0, 0)';
-        var tiltAngle = (progress - 0.5) * -4.2;
-        pillarCards.forEach(function (card, idx) {
-          var offsetY = Math.sin(progress * Math.PI + idx * 0.85) * 6;
-          card.style.transform =
-            'rotateY(' + tiltAngle.toFixed(2) + 'deg) translateY(' + offsetY.toFixed(1) + 'px)';
-        });
-      }
-
-      var activeIdx = Math.min(pillarCards.length, Math.max(1, Math.round(progress * (pillarCards.length - 1)) + 1));
-      state.pillarStep = activeIdx - 1;
-      if (pillarsCounterEl) {
-        pillarsCounterEl.textContent = String(activeIdx).padStart(2, '0') + ' / ' + String(pillarCards.length).padStart(2, '0');
-      }
-    }
+    /* 4. Services section now uses a compact scannable 3x2 grid (no pinned scroll trap) */
 
     /* 5. Kinetic Opposing Split Closing Headline */
     if (ctaSectionEl && kshLine1 && kshLine2 && !reducedMotion) {
@@ -888,37 +889,78 @@
     });
   }
 
-  /* ---------- Redesigned Editorial Client Reviews (Spotlight + Roster) ---------- */
+  /* ---------- Shipped Client Systems Strip ---------- */
+  function initClientDeliveries() {
+    var gridEl = document.getElementById('client-deliveries-grid');
+    var items = logic.CLIENT_ENGAGEMENTS || [];
+    if (!gridEl || !items.length) return;
+
+    gridEl.innerHTML = items
+      .map(function (item) {
+        return (
+          '<article class="client-delivery-card">' +
+          '<div class="cdc-top">' +
+          '<span class="cdc-client">' +
+          escapeHtml(item.client) +
+          '</span>' +
+          '<span class="build-type-badge is-client-work">' +
+          escapeHtml(item.badge) +
+          '</span>' +
+          '</div>' +
+          '<h4 class="cdc-title">' +
+          escapeHtml(item.title) +
+          '</h4>' +
+          '<p class="cdc-desc">' +
+          escapeHtml(item.deliverable) +
+          '</p>' +
+          '<div class="cdc-footer">' +
+          '<span class="cdc-outcome">' +
+          escapeHtml(item.outcome) +
+          '</span>' +
+          '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  /* ---------- High-Volume Visible Wall of Client Proof ---------- */
   function initClientReviews() {
     var filtersEl = document.getElementById('reviews-filters');
-    var rosterEl = document.getElementById('review-roster');
-    var rosterCountEl = document.getElementById('review-roster-count');
-    var counterEl = document.getElementById('review-spotlight-counter');
-    var metaEl = document.getElementById('review-spotlight-meta');
-    var bodyEl = document.getElementById('review-spotlight-body');
-    var quoteEl = document.getElementById('review-spotlight-quote');
-    var avatarEl = document.getElementById('review-spotlight-avatar');
-    var nameEl = document.getElementById('review-spotlight-name');
-    var roleEl = document.getElementById('review-spotlight-role');
-    var prevBtn = document.getElementById('review-prev');
-    var nextBtn = document.getElementById('review-next');
+    var summaryEl = document.getElementById('reviews-summary-bar');
+    var wallEl = document.getElementById('reviews-wall');
 
     var reviews = logic.CLIENT_REVIEWS || [];
-    if (!rosterEl || !quoteEl || !reviews.length) return;
+    var summaryItems = logic.PROOF_SUMMARY || [];
+    if (!wallEl || !reviews.length) return;
+
+    if (summaryEl && summaryItems.length) {
+      summaryEl.innerHTML = summaryItems
+        .map(function (item) {
+          return (
+            '<div class="proof-summary-item">' +
+            '<span class="psi-value">' +
+            escapeHtml(item.value) +
+            '</span>' +
+            '<span class="psi-label">' +
+            escapeHtml(item.label) +
+            '</span>' +
+            '<span class="psi-sub">' +
+            escapeHtml(item.sub) +
+            '</span>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
 
     var activeFilter = 'all';
-    var activeIndex = 0;
-    var swapTimer = null;
 
     var filterTabs = [
       { id: 'all', label: 'All Reviews', count: reviews.length },
       { id: 'automation', label: 'YouTube & Automation', count: logic.filterReviews(reviews, 'automation').length },
       { id: 'web', label: 'Websites & Web Apps', count: logic.filterReviews(reviews, 'web').length },
     ];
-
-    function getVisibleReviews() {
-      return logic.filterReviews(reviews, activeFilter);
-    }
 
     function renderReviewFilters() {
       if (!filtersEl) return;
@@ -942,134 +984,57 @@
         .join('');
     }
 
-    function renderSpotlight(animate) {
-      var visible = getVisibleReviews();
-      if (!visible.length) return;
-      if (activeIndex >= visible.length) activeIndex = 0;
-      var rev = visible[activeIndex];
-
-      function applyContent() {
-        if (counterEl) {
-          counterEl.textContent =
-            String(activeIndex + 1).padStart(2, '0') + ' / ' + String(visible.length).padStart(2, '0');
-        }
-        if (metaEl) {
-          metaEl.textContent = rev.projectType + ' · ' + rev.outcome;
-        }
-        if (quoteEl) {
-          quoteEl.textContent = rev.quote;
-        }
-        if (avatarEl) {
-          avatarEl.textContent = rev.initials;
-        }
-        if (nameEl) {
-          nameEl.textContent = rev.name;
-        }
-        if (roleEl) {
-          roleEl.textContent = 'Client · ' + rev.projectType;
-        }
-      }
-
-      if (swapTimer) {
-        window.clearTimeout(swapTimer);
-        swapTimer = null;
-      }
-
-      if (animate && bodyEl && !reducedMotion) {
-        bodyEl.classList.add('is-switching');
-        swapTimer = window.setTimeout(function () {
-          applyContent();
-          bodyEl.classList.remove('is-switching');
-        }, 140);
-      } else {
-        applyContent();
-        if (bodyEl) bodyEl.classList.remove('is-switching');
-      }
-    }
-
-    function renderRoster() {
-      var visible = getVisibleReviews();
-      if (rosterCountEl) {
-        rosterCountEl.textContent = visible.length + (visible.length === 1 ? ' Verified Client' : ' Verified Clients');
-      }
-      rosterEl.innerHTML = visible
+    function renderProofWall() {
+      var visible = logic.filterReviews(reviews, activeFilter);
+      wallEl.innerHTML = visible
         .map(function (rev, idx) {
-          var isSelected = idx === activeIndex;
+          var isLead = idx === 0 && visible.length >= 4;
           return (
-            '<button type="button" class="review-roster-item' +
-            (isSelected ? ' is-active' : '') +
-            '" role="tab" aria-selected="' +
-            (isSelected ? 'true' : 'false') +
-            '" data-review-index="' +
-            idx +
+            '<article class="review-proof-card' +
+            (isLead ? ' is-lead-proof' : '') +
+            '" data-review-id="' +
+            escapeHtml(rev.id) +
             '">' +
-            '<span class="roster-num">' +
-            String(idx + 1).padStart(2, '0') +
-            '</span>' +
-            '<span class="roster-avatar" aria-hidden="true">' +
-            escapeHtml(rev.initials) +
-            '</span>' +
-            '<span class="roster-info">' +
-            '<span class="roster-name">' +
-            escapeHtml(rev.name) +
-            '</span>' +
-            '<span class="roster-meta">' +
+            '<div class="rpc-top">' +
+            '<span class="rpc-stars" aria-label="5 out of 5 stars">★★★★★</span>' +
+            '<span class="rpc-badge">Client Work · ' +
             escapeHtml(rev.projectType) +
             '</span>' +
+            '</div>' +
+            '<blockquote class="rpc-quote">“' +
+            escapeHtml(rev.quote) +
+            '”</blockquote>' +
+            '<div class="rpc-footer">' +
+            '<div class="rpc-person">' +
+            '<span class="rpc-avatar" aria-hidden="true">' +
+            escapeHtml(rev.initials) +
             '</span>' +
-            '<span class="roster-arrow" aria-hidden="true">→</span>' +
-            '</button>'
+            '<div>' +
+            '<strong class="rpc-name">' +
+            escapeHtml(rev.name) +
+            '</strong>' +
+            '<span class="rpc-outcome">' +
+            escapeHtml(rev.outcome) +
+            '</span>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
           );
         })
         .join('');
     }
 
-    function selectReview(nextIdx, animate) {
-      var visible = getVisibleReviews();
-      if (!visible.length) return;
-      activeIndex = logic.getNextSlideIndex(nextIdx, visible.length, 0);
-      renderRoster();
-      renderSpotlight(animate);
-    }
-
     renderReviewFilters();
-    renderRoster();
-    renderSpotlight(false);
+    renderProofWall();
 
     if (filtersEl) {
       filtersEl.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-review-filter]');
         if (!btn) return;
         activeFilter = btn.getAttribute('data-review-filter') || 'all';
-        activeIndex = 0;
         renderReviewFilters();
-        renderRoster();
-        renderSpotlight(true);
-      });
-    }
-
-    rosterEl.addEventListener('click', function (e) {
-      var item = e.target.closest('[data-review-index]');
-      if (!item) return;
-      var idx = parseInt(item.getAttribute('data-review-index'), 10);
-      if (!Number.isNaN(idx) && idx !== activeIndex) {
-        selectReview(idx, true);
-      }
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
-        var visible = getVisibleReviews();
-        var nextIdx = logic.getNextSlideIndex(activeIndex, visible.length, -1);
-        selectReview(nextIdx, true);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        var visible = getVisibleReviews();
-        var nextIdx = logic.getNextSlideIndex(activeIndex, visible.length, 1);
-        selectReview(nextIdx, true);
+        renderProofWall();
       });
     }
   }
@@ -1158,6 +1123,7 @@
   initImpactMetrics();
   renderFilters();
   renderSystemsList();
+  initClientDeliveries();
   initServices();
   initToolbox();
   initClientReviews();

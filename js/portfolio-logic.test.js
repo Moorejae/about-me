@@ -239,4 +239,46 @@ test('page structure includes new hero statement, impact metrics, flagship prior
   }
 });
 
+test('projects clearly label Live Product vs Concept Demo alongside Client Work deliveries and visible proof wall', () => {
+  const { CLIENT_ENGAGEMENTS, PROOF_SUMMARY, getBuildTypeCounts } = require('./portfolio-logic');
+  const rootDir = path.resolve(__dirname, '..');
+  const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
+  const typeCounts = getBuildTypeCounts(PROJECTS);
+  assert.equal(typeCounts['live-product'], 1);
+  assert.equal(typeCounts['concept-demo'], 7);
+  assert.equal(typeCounts['client-work'], 4);
+
+  const rezmo = PROJECTS.find((p) => p.id === 'rezmo');
+  assert.equal(rezmo.buildType, 'live-product');
+  assert.equal(rezmo.buildTypeLabel, 'Live Product');
+
+  const concepts = PROJECTS.filter((p) => p.id !== 'rezmo');
+  assert.equal(concepts.length, 7);
+  for (const item of concepts) {
+    assert.equal(item.buildType, 'concept-demo');
+    assert.equal(item.buildTypeLabel, 'Concept Demo');
+  }
+
+  assert.equal(CLIENT_ENGAGEMENTS.length, 4);
+  for (const item of CLIENT_ENGAGEMENTS) {
+    assert.equal(item.badge, 'Client Work');
+    assert.equal(item.deliverable.includes('—'), false);
+  }
+
+  assert.equal(PROOF_SUMMARY.length, 4);
+  for (const stat of PROOF_SUMMARY) {
+    assert.equal(stat.sub.includes('—'), false);
+  }
+
+  assert.ok(html.includes('data-testid="build-type-legend"'), 'Build type legend missing');
+  assert.ok(html.includes('data-testid="client-deliveries"'), 'Client deliveries strip missing');
+  assert.ok(html.includes('data-testid="reviews-summary"'), 'Proof summary strip missing');
+  assert.ok(html.includes('data-testid="reviews-wall"'), 'Visible client proof wall missing');
+  assert.ok(html.includes('services-bento-grid'), 'Compact 3x2 Services grid missing');
+  assert.equal(html.includes('pillars-pin-shell'), false, 'Old 205vh pinned services scroll shell should be removed');
+  assert.equal(html.includes('—'), false, 'index.html must contain zero em dashes');
+});
+
+
 

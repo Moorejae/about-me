@@ -66,10 +66,10 @@
                 <span class="hero-metric-val">5 ms</span>
                 <span class="hero-metric-lbl">Colocated API speed</span>
               </div>
-              <div>
-                <span class="hero-metric-val">8+</span>
-                <span class="hero-metric-lbl">Live AI &amp; web systems</span>
-              </div>
+              <a href="#client-reviews" class="hero-metric-link">
+                <span class="hero-metric-val">5.0 ★</span>
+                <span class="hero-metric-lbl">7 named client builds ↗</span>
+              </a>
             </div>
           </div>
 
@@ -218,11 +218,16 @@
         <div class="container">
           <div class="systems-head">
             <div>
-              <p class="section-index-line"><span>02</span><span>Selected Work · Live Demos</span></p>
+              <p class="section-index-line"><span>02</span><span>Selected Work · Live Product, Client Systems &amp; Concept Demos</span></p>
               <h2 class="systems-title is-caps-heading" id="systems-heading">HERE'S MY PROJECTS</h2>
               <p class="systems-sub">
-                Select any project on the right to preview the build, tap Read more to see what the website is about and how it drives sales, or open the live app directly.
+                Clearly labeled by build type: <strong>Live Product</strong> (rezmo.online in production), <strong>Interactive Concept Demos</strong> showcasing conversion mechanics, and <strong>Shipped Client Work</strong> delivered for real businesses below.
               </p>
+              <div class="build-type-legend" data-testid="build-type-legend" aria-label="Project build type breakdown">
+                <span class="bt-chip bt-chip-live">Live Product · 1</span>
+                <span class="bt-chip bt-chip-client">Client Work · 7 Clients</span>
+                <span class="bt-chip bt-chip-concept">Concept Demos · 7</span>
+              </div>
             </div>
             <div class="filter-bar" id="project-filters" role="group" aria-label="Filter live systems by industry"></div>
           </div>
@@ -235,6 +240,7 @@
                   <img class="showcase-poster" id="stage-poster" src="images/project-rezmo.png" alt="REZMO (rezmo.online)" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                   <video class="showcase-video" id="stage-video" muted loop playsinline preload="none" aria-hidden="true"></video>
                   <div class="showcase-scrim"></div>
+                  <span class="stage-type-badge is-live-product" id="stage-type-badge">Live Product</span>
                   <div class="showcase-caption-bar">
                     <div class="showcase-caption-text">
                       <span class="showcase-caption-title" id="stage-title">REZMO</span>
@@ -253,84 +259,53 @@
             <!-- Right Interactive Numbered Rows -->
             <div class="systems-list" id="systems-list" data-testid="systems-list"></div>
           </div>
+
+          <!-- Shipped Client Work Strip -->
+          <div class="client-deliveries-block" data-testid="client-deliveries">
+            <div class="client-deliveries-head">
+              <div>
+                <span class="bt-chip bt-chip-client">Client Work · Delivered in Production</span>
+                <h3 class="client-deliveries-title">Real systems shipped for named clients</h3>
+              </div>
+              <a href="#client-reviews" class="client-deliveries-link">Read all 7 client reviews ↓</a>
+            </div>
+            <div class="client-deliveries-grid" id="client-deliveries-grid"></div>
+          </div>
         </div>
       </section>
     </div>
 
-    <!-- 3. EDITORIAL CLIENT REVIEWS SECTION -->
+    <!-- 3. HIGH-VOLUME CLIENT REVIEWS WALL OF PROOF -->
     <section class="reviews-section" id="client-reviews" aria-labelledby="reviews-heading">
       <div class="container">
         <div class="section-header-split reviews-head">
           <div>
-            <p class="section-index-line"><span>03</span><span>Testimonials · Verified Work</span></p>
+            <p class="section-index-line"><span>03</span><span>Testimonials · Verified Client Work</span></p>
             <h2 class="section-display-title is-caps-heading" id="reviews-heading">CLIENT REVIEWS</h2>
           </div>
           <div class="reviews-filter-bar" id="reviews-filters" role="group" aria-label="Filter client reviews by project type"></div>
         </div>
 
-        <div class="reviews-editorial-layout" id="reviews-grid" data-testid="reviews-grid">
-          <div class="review-spotlight" id="review-spotlight" aria-live="polite">
-            <div class="review-spotlight-top">
-              <span class="review-spotlight-counter" id="review-spotlight-counter">01 / 07</span>
-              <span class="review-spotlight-meta" id="review-spotlight-meta"></span>
-            </div>
+        <div class="reviews-summary-bar" id="reviews-summary-bar" data-testid="reviews-summary"></div>
 
-            <div class="review-spotlight-body" id="review-spotlight-body">
-              <span class="review-quote-mark" aria-hidden="true">“</span>
-              <blockquote class="review-spotlight-quote" id="review-spotlight-quote"></blockquote>
-            </div>
-
-            <div class="review-spotlight-footer">
-              <div class="review-spotlight-person">
-                <span class="review-spotlight-avatar" id="review-spotlight-avatar" aria-hidden="true">JP</span>
-                <div>
-                  <strong class="review-spotlight-name" id="review-spotlight-name">Jephter</strong>
-                  <span class="review-spotlight-role" id="review-spotlight-role"></span>
-                </div>
-              </div>
-              <div class="review-spotlight-nav">
-                <button type="button" class="review-nav-btn" id="review-prev" aria-label="Previous client review">←</button>
-                <button type="button" class="review-nav-btn" id="review-next" aria-label="Next client review">→</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="review-roster-wrap">
-            <div class="review-roster-header">
-              <span>Client Directory</span>
-              <span id="review-roster-count">7 Verified Clients</span>
-            </div>
-            <div class="review-roster" id="review-roster" role="tablist" aria-label="Select a client review"></div>
-          </div>
-        </div>
+        <div class="reviews-wall" id="reviews-wall" data-testid="reviews-wall" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 4. TIGHTENED FAIRLINE HORIZONTAL SCROLL-DRIVEN SERVICES SHOWCASE -->
-    <section class="pillars-pin-shell" id="services" aria-labelledby="services-heading">
-      <div class="pillars-sticky-stage">
-        <div class="container">
-          <div class="pillars-layout">
-            <div class="pillars-left">
-              <p class="section-index-line"><span>04</span><span>Services</span></p>
-              <h2 class="pillars-title" id="services-heading">What I build and deliver<br>for your business.</h2>
-              <p class="pillars-copy">
-                Every build is scoped around one commercial result: automate repetitive work, cut AI spend, launch content engines, or ship a site built to rank and convert.
-              </p>
-              <div class="pillars-controls">
-                <span class="pillars-counter" id="pillars-counter">01 / 06</span>
-                <div class="pillars-nav-btns">
-                  <button type="button" class="circle-btn" id="pillar-prev" aria-label="Previous service">←</button>
-                  <button type="button" class="circle-btn" id="pillar-next" aria-label="Next service">→</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="pillars-viewport">
-              <div class="pillars-track" id="pillars-track" data-testid="services-track"></div>
-            </div>
+    <!-- 4. COMPACT 3x2 SERVICES BENTO GRID (ZERO SCROLL TRAP) -->
+    <section class="services-compact-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="services-compact-head">
+          <div>
+            <p class="section-index-line"><span>04</span><span>Services</span></p>
+            <h2 class="pillars-title" id="services-heading">What I build and deliver<br>for your business.</h2>
           </div>
+          <p class="pillars-copy services-compact-copy">
+            Every engagement is scoped around one commercial outcome: automate repetitive ops, cut monthly AI spend, launch nonstop media lines, or ship a site engineered to convert.
+          </p>
         </div>
+
+        <div class="services-bento-grid" id="pillars-track" data-testid="services-track"></div>
       </div>
     </section>
 
@@ -658,7 +633,10 @@
     <div class="modal-dialog">
       <div class="modal-top">
         <div class="modal-title-group">
-          <h3 id="modal-title">Project Walkthrough</h3>
+          <div class="modal-heading-line">
+            <span class="build-type-badge is-live-product" id="modal-type-badge">Live Product</span>
+            <h3 id="modal-title">Project Walkthrough</h3>
+          </div>
           <p id="modal-meta"></p>
         </div>
         <button type="button" class="modal-close" id="modal-close" aria-label="Close walkthrough">✕</button>
