@@ -208,10 +208,15 @@ test('page structure includes new hero statement, impact metrics, flagship prior
   assert.ok(html.includes('data-testid="flagship-spotlight"'), 'Flagship spotlight card missing');
   assert.ok(html.includes('data-testid="contact-pull-quote"'), 'Contact pull-quote card missing');
   assert.ok(html.includes('What I build and deliver'), 'Merged services heading missing');
-  assert.ok(html.includes("HERE'S THE TOOLS I WORK WITH"), 'Tools heading should be updated');
-  assert.ok(html.includes("HERE'S MY PROJECTS"), 'Projects heading should be updated');
+  assert.ok(html.includes('TOOLS I WORK WITH'), 'Tools heading should be updated');
+  assert.ok(html.includes('SELECTED PROJECTS'), 'Projects heading should be updated');
   assert.ok(html.includes('CLIENT REVIEWS'), 'Client reviews heading should be updated');
   assert.ok(html.includes('id="modal-readmore-btn"'), 'Modal read-more toggle missing');
+  assert.ok(html.includes('rel="canonical" href="https://victormoore.online/"'), 'Canonical link tag missing');
+  assert.ok(html.includes('application/ld+json'), 'JSON-LD Person schema missing');
+  assert.ok(html.includes('data-netlify="true"'), 'Netlify Forms attribute missing on inquiry form');
+  assert.ok(html.includes('Agu_Chiedozie_Resume.pdf'), 'Downloadable Resume PDF link missing');
+  assert.ok(fs.existsSync(path.join(rootDir, 'Agu_Chiedozie_Resume.pdf')), 'Agu_Chiedozie_Resume.pdf missing on disk');
 
   // Verify busy-founder priority order: Flagship -> Projects -> Reviews -> Services -> About -> Tools -> Contact
   const idxImpact = html.indexOf('id="impact-proof"');

@@ -495,32 +495,70 @@
     submitBtnEl.disabled = true;
     submitBtnEl.textContent = 'Sending brief...';
 
-    fetch('/api/inquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(result.sanitized),
-    })
-      .then(function (res) {
+    var payload = result.sanitized;
+    var mailtoSubject = encodeURIComponent('Project Brief: ' + payload.focus + ' (' + payload.name + ')');
+    var mailtoBody = encodeURIComponent(
+      'Name: ' + payload.name + '\n' +
+      'Email: ' + payload.email + '\n' +
+      'Focus: ' + payload.focus + '\n\n' +
+      'Goal:\n' + payload.goal
+    );
+    var mailtoHref = 'mailto:aguchiedoxie@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
+
+    var isLocalHost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    var submitPromise;
+    if (isLocalHost) {
+      submitPromise = fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then(function (res) {
         return res.json().then(function (body) {
-          return { ok: res.ok, body: body };
+          if (!res.ok) throw new Error(body.error || 'Could not send brief right now.');
+          return body;
         });
-      })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error(response.body.error || 'Could not send brief right now.');
-        }
+      });
+    } else {
+      var formBody = new URLSearchParams({
+        'form-name': 'project-brief',
+        name: payload.name,
+        email: payload.email,
+        focus: payload.focus,
+        goal: payload.goal,
+      }).toString();
+
+      submitPromise = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formBody,
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Static form endpoint unavailable.');
+        return { ok: true };
+      });
+    }
+
+    submitPromise
+      .then(function () {
         formStatusEl.className = 'form-status is-success';
         formStatusEl.innerHTML =
           'Brief received for <strong>' +
-          escapeHtml(result.sanitized.name) +
+          escapeHtml(payload.name) +
           '</strong> (' +
-          escapeHtml(result.sanitized.focus) +
-          '). I reply within one working day, or email <a href="mailto:aguchiedoxie@gmail.com" style="text-decoration:underline;">aguchiedoxie@gmail.com</a> directly.';
+          escapeHtml(payload.focus) +
+          '). I reply within 24 hours, or you can email <a href="' +
+          mailtoHref +
+          '" style="text-decoration:underline;">aguchiedoxie@gmail.com</a> directly.';
         inquiryFormEl.reset();
       })
-      .catch(function (err) {
+      .catch(function () {
         formStatusEl.className = 'form-status is-error';
-        formStatusEl.textContent = err.message || 'Something went wrong. Please email aguchiedoxie@gmail.com directly.';
+        formStatusEl.innerHTML =
+          'Could not submit automatically right now. <a href="' +
+          mailtoHref +
+          '" style="text-decoration:underline;font-weight:700;">Click here to send your pre-filled brief via email</a> to aguchiedoxie@gmail.com.';
       })
       .finally(function () {
         submitBtnEl.disabled = false;

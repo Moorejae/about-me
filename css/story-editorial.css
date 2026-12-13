@@ -1,0 +1,289 @@
+/* Unified Editorial Dark-Forest Theme for Case Study Pages (matching victormoore.online) */
+:root {
+  --vm-bg: #f8f7f4;
+  --vm-surface: #ffffff;
+  --vm-pine: #0d2219;
+  --vm-pine-mid: #143326;
+  --vm-lime: #86efac;
+  --vm-lime-strong: #4ade80;
+  --vm-ink: #111827;
+  --vm-ink-muted: #4b5563;
+  --vm-border: rgba(16, 32, 27, 0.12);
+  --vm-font-serif: "Fraunces", Georgia, serif;
+  --vm-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--vm-bg) !important;
+  color: var(--vm-ink) !important;
+  font-family: var(--vm-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Override legacy violet accents with editorial forest & lime */
+.metallic-violet {
+  color: var(--vm-pine) !important;
+}
+
+/* Clean unified dark-forest header on legacy story pages */
+#colorlib-page > header {
+  position: relative !important;
+  background: var(--vm-pine) !important;
+  padding: 18px 0 6px !important;
+  z-index: 20 !important;
+}
+
+#colorlib-page > header .colorlib-logo {
+  font-family: var(--vm-font-sans) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px !important;
+  padding: 6px 12px !important;
+  line-height: 1.1 !important;
+}
+
+#colorlib-page > header .colorlib-logo span {
+  color: #ffffff !important;
+}
+
+#colorlib-page > header .theme-toggle {
+  display: none !important;
+}
+
+#colorlib-page > header .colorlib-nav-toggle i,
+#colorlib-page > header .colorlib-nav-toggle i::before,
+#colorlib-page > header .colorlib-nav-toggle i::after {
+  background: #ffffff !important;
+}
+
+.fh5co-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  background: rgba(248, 247, 244, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--vm-border) !important;
+  padding: 12px 0 !important;
+}
+
+.fh5co-nav #fh5co-logo a {
+  font-family: var(--vm-font-sans) !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: var(--vm-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+.fh5co-nav ul li a {
+  font-family: var(--vm-font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--vm-ink-muted) !important;
+}
+
+.fh5co-nav ul li a:hover {
+  color: var(--vm-ink) !important;
+}
+
+/* Editorial Dark-Forest Story Hero */
+.story-hero {
+  background-color: var(--vm-pine) !important;
+  background-image: radial-gradient(900px 460px at 82% 15%, rgba(134, 239, 172, 0.14), transparent 65%),
+    linear-gradient(160deg, #0b1c15 0%, #10291f 100%) !important;
+  padding: 92px 0 68px !important;
+  border-bottom: 1px solid rgba(134, 239, 172, 0.15);
+}
+
+.story-hero::before {
+  display: none !important;
+}
+
+.story-kicker {
+  font-family: var(--vm-font-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.12em !important;
+  color: var(--vm-lime) !important;
+  margin-bottom: 14px !important;
+}
+
+.story-hero h1 {
+  font-family: var(--vm-font-serif) !important;
+  font-size: clamp(2rem, 4.8vw, 3.6rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em;
+  color: #ffffff !important;
+  max-width: 820px !important;
+}
+
+.story-hero .story-lede {
+  font-family: var(--vm-font-sans) !important;
+  font-size: clamp(1rem, 2vw, 1.2rem) !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  max-width: 680px !important;
+}
+
+.story-meta {
+  gap: 24px 36px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.story-meta .k {
+  font-family: var(--vm-font-mono) !important;
+  color: var(--vm-lime) !important;
+  letter-spacing: 0.1em !important;
+}
+
+.story-meta .v {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 14.5px !important;
+}
+
+/* Editorial Story Body */
+.story-body {
+  max-width: 780px !important;
+  padding: 64px 20px 56px !important;
+  font-size: 16.5px !important;
+  line-height: 1.78 !important;
+  color: #1f2937 !important;
+}
+
+.story-body h2 {
+  font-family: var(--vm-font-serif) !important;
+  font-size: clamp(1.45rem, 2.8vw, 2rem) !important;
+  color: var(--vm-pine) !important;
+  letter-spacing: -0.02em;
+  margin-top: 44px !important;
+  margin-bottom: 16px !important;
+}
+
+.story-body h3 {
+  font-family: var(--vm-font-sans) !important;
+  font-weight: 700 !important;
+  color: var(--vm-ink) !important;
+}
+
+.story-body a {
+  color: var(--vm-pine) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-body blockquote,
+.story-callout {
+  background: var(--vm-surface) !important;
+  border-left: 3px solid var(--vm-pine) !important;
+  border-radius: 0 12px 12px 0;
+  padding: 18px 22px !important;
+  color: var(--vm-ink) !important;
+  box-shadow: 0 4px 18px rgba(13, 34, 25, 0.05);
+}
+
+.story-body code,
+.story-body pre {
+  font-family: var(--vm-font-mono) !important;
+}
+
+.story-body pre {
+  background: var(--vm-pine) !important;
+  color: #ecfdf5 !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  overflow-x: auto;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+.story-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--vm-border);
+}
+
+/* Unified Back-to-Portfolio Banner */
+.vm-story-backbar {
+  background: var(--vm-pine);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 28px 30px;
+  margin: 48px auto 64px;
+  max-width: 780px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vm-story-backbar h3 {
+  font-family: var(--vm-font-serif);
+  font-size: 1.35rem;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.vm-story-backbar p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.vm-story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vm-story-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--vm-lime);
+  color: #0b1a14 !important;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none !important;
+}
+
+.vm-story-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none !important;
+}
+
+@media (max-width: 768px) {
+  .story-hero {
+    padding: 56px 0 44px !important;
+  }
+  .story-body {
+    padding: 40px 18px 40px !important;
+    font-size: 15.5px !important;
+  }
+  .story-meta {
+    gap: 16px 24px !important;
+  }
+  .story-meta div {
+    min-width: 130px !important;
+  }
+  .vm-story-backbar {
+    margin: 32px 16px 48px;
+    padding: 22px 20px;
+  }
+}

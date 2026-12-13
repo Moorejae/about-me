@@ -6,15 +6,52 @@
   <title>Agu Chiedozie Victor | AI Automation Architect &amp; Digital Growth Builder</title>
   <meta name="description" content="Agu Chiedozie Victor designs, secures, and ships autonomous AI systems, lower-cost LLM workflows, automated content pipelines, and high-ranking web platforms that scale businesses.">
   <meta name="author" content="Agu Chiedozie Victor">
+  <meta name="theme-color" content="#0d2219">
+  <link rel="canonical" href="https://victormoore.online/">
 
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Agu Chiedozie Victor | AI Automation Architect &amp; Digital Growth Builder">
   <meta property="og:description" content="Complete AI systems, automated marketing engines, and high-ranking web platforms built for speed, security, and measurable ROI.">
   <meta property="og:image" content="https://victormoore.online/images/project-rezmo.png">
-  <meta property="og:url" content="https://victormoore.online">
+  <meta property="og:url" content="https://victormoore.online/">
   <meta property="og:site_name" content="Agu Chiedozie Victor">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agu Chiedozie Victor | AI Automation Architect &amp; Digital Growth Builder">
   <meta name="twitter:description" content="Complete AI systems, automated marketing engines, and high-ranking web platforms built for speed, security, and measurable ROI.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Agu Chiedozie Victor",
+    "alternateName": "Victor Moore",
+    "url": "https://victormoore.online/",
+    "image": "https://victormoore.online/images/about-2.jpg",
+    "jobTitle": "AI Systems & Growth Architect",
+    "email": "mailto:aguchiedoxie@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lagos",
+      "addressCountry": "NG"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/aguchiedoxie/",
+      "https://github.com/Moorejae",
+      "https://www.upwork.com/freelancers/~0147c70614cf9a49e2?mp_source=share",
+      "https://rezmo.online/"
+    ],
+    "knowsAbout": [
+      "AI Workflow Automation",
+      "Model Context Protocol (MCP)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Cloudflare Workers & WAF",
+      "Technical SEO",
+      "Web Design & Full-Stack Web Applications",
+      "PostgreSQL & Redis",
+      "Technical Support & Cloud Infrastructure"
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg">
@@ -27,13 +64,22 @@
 </head>
 <body>
 
-  <!-- Minimal Menu-Free Top Bar: Brand Mark + Single Primary Action -->
+  <a href="#top" class="skip-to-content">Skip to main content</a>
+
+  <!-- Minimal Clean Sticky Top Bar: Brand + Quiet Desktop Anchors + Primary Action -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup">
         <span class="brand-mark" aria-hidden="true">A</span>
         <span>Agu Chiedozie Victor</span>
       </a>
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#live-systems">Projects</a>
+        <a href="#client-reviews">Reviews</a>
+        <a href="#services">Services</a>
+        <a href="#about-me">About</a>
+        <a href="Agu_Chiedozie_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </nav>
       <a href="#start-project" class="btn btn-ink">Start a Project</a>
     </div>
   </header>
@@ -205,7 +251,7 @@
             <div class="flagship-actions">
               <a href="https://rezmo.online" target="_blank" rel="noopener noreferrer" class="btn btn-lime">Visit rezmo.online ↗</a>
               <button type="button" class="btn btn-outline-dark" data-open-project="rezmo">Watch Walkthrough ▶</button>
-              <a href="#live-systems" class="flagship-jump-link">See all 8 projects ↓</a>
+              <a href="story-rezmo.html" class="flagship-jump-link">Read Case Study →</a>
             </div>
           </div>
         </div>
@@ -219,7 +265,7 @@
           <div class="systems-head">
             <div>
               <p class="section-index-line"><span>02</span><span>Selected Work · Live Product, Client Systems &amp; Concept Demos</span></p>
-              <h2 class="systems-title is-caps-heading" id="systems-heading">HERE'S MY PROJECTS</h2>
+              <h2 class="systems-title is-caps-heading" id="systems-heading">SELECTED PROJECTS</h2>
               <p class="systems-sub">
                 Clearly labeled by build type: <strong>Live Product</strong> (rezmo.online in production), <strong>Interactive Concept Demos</strong> showcasing conversion mechanics, and <strong>Shipped Client Work</strong> delivered for real businesses below.
               </p>
@@ -400,6 +446,7 @@
             </div>
             <div class="about-actions">
               <a href="#start-project" class="btn btn-ink">Start a Project</a>
+              <a href="Agu_Chiedozie_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Download Resume (PDF) ↗</a>
               <a href="#tools" class="btn btn-outline-light">Inspect My Stack</a>
             </div>
           </div>
@@ -413,7 +460,7 @@
         <div class="section-header-split">
           <div>
             <p class="section-index-line"><span>06</span><span>Optional Depth · The Toolbox</span></p>
-            <h2 class="section-display-title is-caps-heading" id="tools-heading">HERE'S THE TOOLS I WORK WITH</h2>
+            <h2 class="section-display-title is-caps-heading" id="tools-heading">TOOLS I WORK WITH</h2>
           </div>
           <p class="section-header-copy">
             Frontier AI models, cloud infrastructure, agentic IDEs, and media automation tools. Hover or tap any piece to inspect its role.
@@ -508,7 +555,11 @@
               <span class="ifh-kicker">Direct Partner Desk</span>
               <h3>Send Your Project Brief</h3>
             </div>
-            <form class="inquiry-form" id="inquiry-form" novalidate>
+            <form class="inquiry-form" id="inquiry-form" name="project-brief" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+              <input type="hidden" name="form-name" value="project-brief">
+              <p class="sr-only-honeypot" aria-hidden="true">
+                <label>Do not fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
               <div class="form-row-2">
                 <div class="field">
                   <label for="inquiry-name">Your Name</label>
@@ -650,9 +701,12 @@
             </div>
 
             <div class="footer-dir-col">
-              <h2 class="footer-dir-heading">LIVE BUILDS</h2>
+              <h2 class="footer-dir-heading">LIVE BUILDS &amp; CASE STUDIES</h2>
               <ul class="footer-dir-list">
                 <li><a href="https://rezmo.online" target="_blank" rel="noopener noreferrer">rezmo.online ↗</a></li>
+                <li><a href="story-rezmo.html">REZMO Case Study →</a></li>
+                <li><a href="story-forchi.html">ForChi Automation Agent →</a></li>
+                <li><a href="story-wcm.html">WCM Forecasting Engine →</a></li>
                 <li><button type="button" data-footer-project="veloce-motors">Veloce Motors</button></li>
                 <li><button type="button" data-footer-project="glace">Glacé Atelier</button></li>
               </ul>
