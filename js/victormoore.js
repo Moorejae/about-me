@@ -12,6 +12,14 @@
     expandedReadMore: {},
     modalProject: null,
     pillarStep: 0,
+    mobileExpanded: {
+      projects: false,
+      deliveries: false,
+      reviews: false,
+      services: false,
+      about: false,
+      tools: false,
+    },
   };
 
   /* ---------- DOM References ---------- */
@@ -163,6 +171,7 @@
         var isReadMoreOpen = Boolean(state.expandedReadMore[project.id]);
         var readMoreId = 'readmore-' + project.id;
         var isLiveBuild = project.buildType === 'live-product';
+        var isMobileHidden = !state.mobileExpanded.projects && idx >= 3;
         var typeBadgeHtml =
           '<span class="build-type-badge ' +
           (isLiveBuild ? 'is-live-product' : 'is-concept-demo') +
@@ -173,6 +182,7 @@
         return (
           '<article class="system-row' +
           (isActive ? ' is-active' : '') +
+          (isMobileHidden ? ' is-mobile-hidden' : '') +
           '" data-project-id="' +
           escapeHtml(project.id) +
           '" data-build-type="' +
@@ -263,6 +273,20 @@
       return p.id === state.activeProjectId;
     });
     updateStage(current || visible[0]);
+
+    var projToggleBtn = document.getElementById('projects-mobile-toggle');
+    if (projToggleBtn) {
+      var hiddenProjCount = Math.max(0, visible.length - 3);
+      if (hiddenProjCount === 0) {
+        projToggleBtn.classList.add('is-empty-toggle');
+      } else {
+        projToggleBtn.classList.remove('is-empty-toggle');
+        projToggleBtn.setAttribute('aria-expanded', state.mobileExpanded.projects ? 'true' : 'false');
+        projToggleBtn.textContent = state.mobileExpanded.projects
+          ? 'Show fewer projects ↑'
+          : 'Show ' + hiddenProjCount + ' more concept demos ↓';
+      }
+    }
   }
 
   /* Hovering the stage plays a quiet muted preview of the active build */
@@ -634,40 +658,60 @@
   window.addEventListener('scroll', requestScrollTick, { passive: true });
   window.addEventListener('resize', requestScrollTick);
 
-  /* ---------- Services Horizontal Pinned Track ---------- */
+  /* ---------- Compact 3x2 Services Bento Grid ---------- */
   function initServices() {
     var trackEl = pillarsTrackEl;
+    var toggleBtn = document.getElementById('services-mobile-toggle');
     var services = logic.SERVICES || [];
     if (!trackEl || !services.length) return;
 
-    trackEl.innerHTML = services
-      .map(function (svc, idx) {
-        var cardTone = 'pillar-card-' + ((idx % 6) + 1);
-        return (
-          '<article class="pillar-card ' + cardTone + '">' +
-          '<div>' +
-          '<div class="pillar-top">' +
-          '<span class="pillar-num">' + escapeHtml(svc.num) + '</span>' +
-          '<span class="pillar-tag">' + escapeHtml(svc.kicker) + '</span>' +
-          '</div>' +
-          '<h3 class="pillar-card-title">' + escapeHtml(svc.title) + '</h3>' +
-          '<p class="pillar-card-body">' + escapeHtml(svc.summary) + '</p>' +
-          '</div>' +
-          '<div class="pillar-outcome-box">' +
-          '<span class="pillar-outcome-kicker">What you get</span>' +
-          '<span class="pillar-outcome-text">' + escapeHtml(svc.deliverable) + '</span>' +
-          '<button type="button" class="pillar-inquire-btn" data-service-focus="' + escapeHtml(svc.inquiryFocus) + '">' +
-          'Start this service →' +
-          '</button>' +
-          '</div>' +
-          '</article>'
-        );
-      })
-      .join('');
+    function renderServicesCards() {
+      trackEl.innerHTML = services
+        .map(function (svc, idx) {
+          var cardTone = 'pillar-card-' + ((idx % 6) + 1);
+          var isMobileHidden = !state.mobileExpanded.services && idx >= 2;
+          return (
+            '<article class="pillar-card ' +
+            cardTone +
+            (isMobileHidden ? ' is-mobile-hidden' : '') +
+            '">' +
+            '<div>' +
+            '<div class="pillar-top">' +
+            '<span class="pillar-num">' + escapeHtml(svc.num) + '</span>' +
+            '<span class="pillar-tag">' + escapeHtml(svc.kicker) + '</span>' +
+            '</div>' +
+            '<h3 class="pillar-card-title">' + escapeHtml(svc.title) + '</h3>' +
+            '<p class="pillar-card-body">' + escapeHtml(svc.summary) + '</p>' +
+            '</div>' +
+            '<div class="pillar-outcome-box">' +
+            '<span class="pillar-outcome-kicker">What you get</span>' +
+            '<span class="pillar-outcome-text">' + escapeHtml(svc.deliverable) + '</span>' +
+            '<button type="button" class="pillar-inquire-btn" data-service-focus="' + escapeHtml(svc.inquiryFocus) + '">' +
+            'Start this service →' +
+            '</button>' +
+            '</div>' +
+            '</article>'
+          );
+        })
+        .join('');
 
-    pillarCards = Array.from(trackEl.querySelectorAll('.pillar-card'));
-    if (pillarsCounterEl) {
-      pillarsCounterEl.textContent = '01 / ' + String(pillarCards.length).padStart(2, '0');
+      pillarCards = Array.from(trackEl.querySelectorAll('.pillar-card'));
+      if (toggleBtn) {
+        var extraCount = Math.max(0, services.length - 2);
+        toggleBtn.setAttribute('aria-expanded', state.mobileExpanded.services ? 'true' : 'false');
+        toggleBtn.textContent = state.mobileExpanded.services
+          ? 'Show fewer services ↑'
+          : 'Show ' + extraCount + ' more services ↓';
+      }
+    }
+
+    renderServicesCards();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        state.mobileExpanded.services = !state.mobileExpanded.services;
+        renderServicesCards();
+      });
     }
 
     trackEl.addEventListener('click', function (e) {
@@ -892,36 +936,67 @@
   /* ---------- Shipped Client Systems Strip ---------- */
   function initClientDeliveries() {
     var gridEl = document.getElementById('client-deliveries-grid');
+    var toggleBtn = document.getElementById('deliveries-mobile-toggle');
     var items = logic.CLIENT_ENGAGEMENTS || [];
     if (!gridEl || !items.length) return;
 
-    gridEl.innerHTML = items
-      .map(function (item) {
-        return (
-          '<article class="client-delivery-card">' +
-          '<div class="cdc-top">' +
-          '<span class="cdc-client">' +
-          escapeHtml(item.client) +
-          '</span>' +
-          '<span class="build-type-badge is-client-work">' +
-          escapeHtml(item.badge) +
-          '</span>' +
-          '</div>' +
-          '<h4 class="cdc-title">' +
-          escapeHtml(item.title) +
-          '</h4>' +
-          '<p class="cdc-desc">' +
-          escapeHtml(item.deliverable) +
-          '</p>' +
-          '<div class="cdc-footer">' +
-          '<span class="cdc-outcome">' +
-          escapeHtml(item.outcome) +
-          '</span>' +
-          '</div>' +
-          '</article>'
-        );
-      })
-      .join('');
+    function renderDeliveries() {
+      gridEl.innerHTML = items
+        .map(function (item, idx) {
+          var isMobileHidden = !state.mobileExpanded.deliveries && idx >= 2;
+          return (
+            '<article class="client-delivery-card' +
+            (isMobileHidden ? ' is-mobile-hidden' : '') +
+            '">' +
+            '<div class="cdc-top">' +
+            '<span class="cdc-client">' +
+            escapeHtml(item.client) +
+            '</span>' +
+            '<span class="build-type-badge is-client-work">' +
+            escapeHtml(item.badge) +
+            '</span>' +
+            '</div>' +
+            '<div class="cdc-metric-row">' +
+            '<span class="cdc-metric-val">' +
+            escapeHtml(item.metricHeadline || '') +
+            '</span>' +
+            '<span class="cdc-metric-sub">' +
+            escapeHtml(item.metricSub || '') +
+            '</span>' +
+            '</div>' +
+            '<h4 class="cdc-title">' +
+            escapeHtml(item.title) +
+            '</h4>' +
+            '<p class="cdc-desc">' +
+            escapeHtml(item.deliverable) +
+            '</p>' +
+            '<div class="cdc-footer">' +
+            '<span class="cdc-outcome">' +
+            escapeHtml(item.outcome) +
+            '</span>' +
+            '</div>' +
+            '</article>'
+          );
+        })
+        .join('');
+
+      if (toggleBtn) {
+        var extraCount = Math.max(0, items.length - 2);
+        toggleBtn.setAttribute('aria-expanded', state.mobileExpanded.deliveries ? 'true' : 'false');
+        toggleBtn.textContent = state.mobileExpanded.deliveries
+          ? 'Show fewer client systems ↑'
+          : 'Show ' + extraCount + ' more client systems ↓';
+      }
+    }
+
+    renderDeliveries();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        state.mobileExpanded.deliveries = !state.mobileExpanded.deliveries;
+        renderDeliveries();
+      });
+    }
   }
 
   /* ---------- High-Volume Visible Wall of Client Proof ---------- */
@@ -929,6 +1004,7 @@
     var filtersEl = document.getElementById('reviews-filters');
     var summaryEl = document.getElementById('reviews-summary-bar');
     var wallEl = document.getElementById('reviews-wall');
+    var toggleBtn = document.getElementById('reviews-mobile-toggle');
 
     var reviews = logic.CLIENT_REVIEWS || [];
     var summaryItems = logic.PROOF_SUMMARY || [];
@@ -989,9 +1065,11 @@
       wallEl.innerHTML = visible
         .map(function (rev, idx) {
           var isLead = idx === 0 && visible.length >= 4;
+          var isMobileHidden = !state.mobileExpanded.reviews && idx >= 3;
           return (
             '<article class="review-proof-card' +
             (isLead ? ' is-lead-proof' : '') +
+            (isMobileHidden ? ' is-mobile-hidden' : '') +
             '" data-review-id="' +
             escapeHtml(rev.id) +
             '">' +
@@ -1023,10 +1101,30 @@
           );
         })
         .join('');
+
+      if (toggleBtn) {
+        var extraCount = Math.max(0, visible.length - 3);
+        if (extraCount === 0) {
+          toggleBtn.classList.add('is-empty-toggle');
+        } else {
+          toggleBtn.classList.remove('is-empty-toggle');
+          toggleBtn.setAttribute('aria-expanded', state.mobileExpanded.reviews ? 'true' : 'false');
+          toggleBtn.textContent = state.mobileExpanded.reviews
+            ? 'Show fewer reviews ↑'
+            : 'Read ' + extraCount + ' more client reviews ↓';
+        }
+      }
     }
 
     renderReviewFilters();
     renderProofWall();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        state.mobileExpanded.reviews = !state.mobileExpanded.reviews;
+        renderProofWall();
+      });
+    }
 
     if (filtersEl) {
       filtersEl.addEventListener('click', function (e) {
@@ -1035,6 +1133,43 @@
         activeFilter = btn.getAttribute('data-review-filter') || 'all';
         renderReviewFilters();
         renderProofWall();
+      });
+    }
+  }
+
+  /* ---------- Mobile Progressive Disclosure for Optional Depth Sections ---------- */
+  function initMobileDisclosures() {
+    var projToggleBtn = document.getElementById('projects-mobile-toggle');
+    if (projToggleBtn) {
+      projToggleBtn.addEventListener('click', function () {
+        state.mobileExpanded.projects = !state.mobileExpanded.projects;
+        renderSystemsList();
+      });
+    }
+
+    var aboutSec = document.getElementById('about-me');
+    var aboutToggle = document.getElementById('about-mobile-toggle');
+    if (aboutSec && aboutToggle) {
+      aboutToggle.addEventListener('click', function () {
+        state.mobileExpanded.about = !state.mobileExpanded.about;
+        aboutSec.classList.toggle('is-mobile-collapsed', !state.mobileExpanded.about);
+        aboutToggle.setAttribute('aria-expanded', state.mobileExpanded.about ? 'true' : 'false');
+        aboutToggle.textContent = state.mobileExpanded.about
+          ? 'Hide background details −'
+          : 'Read full background & principles +';
+      });
+    }
+
+    var toolsSec = document.getElementById('tools');
+    var toolsToggle = document.getElementById('tools-mobile-toggle');
+    if (toolsSec && toolsToggle) {
+      toolsToggle.addEventListener('click', function () {
+        state.mobileExpanded.tools = !state.mobileExpanded.tools;
+        toolsSec.classList.toggle('is-mobile-collapsed', !state.mobileExpanded.tools);
+        toolsToggle.setAttribute('aria-expanded', state.mobileExpanded.tools ? 'true' : 'false');
+        toolsToggle.textContent = state.mobileExpanded.tools
+          ? 'Collapse 25-tool kit −'
+          : 'Open interactive 25-tool kit +';
       });
     }
   }
@@ -1127,5 +1262,6 @@
   initServices();
   initToolbox();
   initClientReviews();
+  initMobileDisclosures();
   runScrollEffects();
 })();

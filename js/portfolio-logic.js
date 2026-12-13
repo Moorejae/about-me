@@ -278,36 +278,44 @@
       id: 'client-yt-lines',
       client: 'Jephter & Emmanuel',
       badge: 'Client Work',
+      metricHeadline: '14+ / wk',
+      metricSub: 'Automated videos shipped',
       title: 'Automated YouTube Production Lines',
       deliverable: 'End-to-end Vertex AI & Hugging Face video generation, spreadsheet queues, and scheduled publishing.',
-      outcome: '14+ automated uploads / wk',
+      outcome: 'Zero manual uploads required',
       reviewAnchor: '#client-reviews',
     },
     {
       id: 'client-webapp',
       client: 'Victor',
       badge: 'Client Work',
+      metricHeadline: '100%',
+      metricSub: 'On-schedule full-stack launch',
       title: 'Full-Stack Custom Web Application',
       deliverable: 'Complete product UX, hardened backend APIs, and production deployment engineered from concept to launch.',
-      outcome: 'Shipped on schedule, zero handoff gaps',
+      outcome: 'Zero handoff gaps, production ready',
       reviewAnchor: '#client-reviews',
     },
     {
       id: 'client-websites',
       client: 'Kesta, Stephen & Jennifer',
       badge: 'Client Work',
+      metricHeadline: '3 Live',
+      metricSub: 'Commercial brand sites',
       title: 'High-Converting Brand & Business Sites',
       deliverable: 'Mobile-first beauty and commercial storefronts tuned for speed, technical SEO, and direct buyer inquiries.',
-      outcome: '3 live commercial sites launched',
+      outcome: 'Day-one customer inquiries & speed',
       reviewAnchor: '#client-reviews',
     },
     {
       id: 'client-ops',
       client: 'Michael',
       badge: 'Client Work',
+      metricHeadline: '24/7',
+      metricSub: 'Automated cloud workflows',
       title: 'Digital Platform & Workflow Automation',
       deliverable: 'Operational bottleneck elimination, automated workflows, and resilient cloud systems built for daily load.',
-      outcome: '24/7 reliable execution',
+      outcome: 'Partner-grade reliability on schedule',
       reviewAnchor: '#client-reviews',
     },
   ];
@@ -338,6 +346,21 @@
       }
     });
     return counts;
+  }
+
+  function getProgressiveSlice(items, isExpanded, mobileLimit, isMobile) {
+    if (!Array.isArray(items)) {
+      return { visible: [], hiddenCount: 0, hasMore: false };
+    }
+    var limit = typeof mobileLimit === 'number' && mobileLimit > 0 ? mobileLimit : items.length;
+    if (!isMobile || isExpanded || items.length <= limit) {
+      return { visible: items.slice(), hiddenCount: 0, hasMore: false };
+    }
+    return {
+      visible: items.slice(0, limit),
+      hiddenCount: items.length - limit,
+      hasMore: true,
+    };
   }
 
   function validateInquiry(input) {
@@ -671,6 +694,7 @@
     filterProjects: filterProjects,
     getCategoryCounts: getCategoryCounts,
     getBuildTypeCounts: getBuildTypeCounts,
+    getProgressiveSlice: getProgressiveSlice,
     filterTools: filterTools,
     filterReviews: filterReviews,
     generateScatterTransforms: generateScatterTransforms,

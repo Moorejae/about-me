@@ -257,7 +257,12 @@
             </div>
 
             <!-- Right Interactive Numbered Rows -->
-            <div class="systems-list" id="systems-list" data-testid="systems-list"></div>
+            <div class="systems-list-col">
+              <div class="systems-list" id="systems-list" data-testid="systems-list"></div>
+              <button type="button" class="mobile-disclosure-btn is-dark-disclosure" id="projects-mobile-toggle" aria-expanded="false" aria-controls="systems-list">
+                Show 5 more concept demos ↓
+              </button>
+            </div>
           </div>
 
           <!-- Shipped Client Work Strip -->
@@ -270,6 +275,9 @@
               <a href="#client-reviews" class="client-deliveries-link">Read all 7 client reviews ↓</a>
             </div>
             <div class="client-deliveries-grid" id="client-deliveries-grid"></div>
+            <button type="button" class="mobile-disclosure-btn is-dark-disclosure" id="deliveries-mobile-toggle" aria-expanded="false" aria-controls="client-deliveries-grid">
+              Show 2 more client systems ↓
+            </button>
           </div>
         </div>
       </section>
@@ -289,15 +297,36 @@
         <div class="reviews-summary-bar" id="reviews-summary-bar" data-testid="reviews-summary"></div>
 
         <div class="reviews-wall" id="reviews-wall" data-testid="reviews-wall" aria-live="polite"></div>
+        <button type="button" class="mobile-disclosure-btn" id="reviews-mobile-toggle" aria-expanded="false" aria-controls="reviews-wall">
+          Read 4 more client reviews ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- OPTIONAL DEPTH CONVERSION BRIDGE -->
+    <section class="depth-bridge-band" id="optional-depth-bridge" data-testid="depth-bridge" aria-label="Optional deep dive or start project">
+      <div class="container">
+        <div class="depth-bridge-card">
+          <div class="depth-bridge-copy">
+            <span class="depth-bridge-kicker">Seen enough to talk?</span>
+            <p class="depth-bridge-text">
+              Jump straight to the project brief, or browse optional depth below: Services, About Me, and the 25-tool production stack.
+            </p>
+          </div>
+          <div class="depth-bridge-actions">
+            <a href="#start-project" class="btn btn-ink">Start a Project →</a>
+            <a href="#services" class="btn btn-outline-light">Explore Optional Depth ↓</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 4. COMPACT 3x2 SERVICES BENTO GRID (ZERO SCROLL TRAP) -->
-    <section class="services-compact-section" id="services" aria-labelledby="services-heading">
+    <section class="services-compact-section is-optional-depth" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="services-compact-head">
           <div>
-            <p class="section-index-line"><span>04</span><span>Services</span></p>
+            <p class="section-index-line"><span>04</span><span>Optional Depth · Services</span></p>
             <h2 class="pillars-title" id="services-heading">What I build and deliver<br>for your business.</h2>
           </div>
           <p class="pillars-copy services-compact-copy">
@@ -306,11 +335,14 @@
         </div>
 
         <div class="services-bento-grid" id="pillars-track" data-testid="services-track"></div>
+        <button type="button" class="mobile-disclosure-btn" id="services-mobile-toggle" aria-expanded="false" aria-controls="pillars-track">
+          Show 4 more services ↓
+        </button>
       </div>
     </section>
 
     <!-- 5. TIGHTENED ABOUT ME SECTION -->
-    <section class="about-section" id="about-me" aria-labelledby="about-heading">
+    <section class="about-section is-optional-depth is-mobile-collapsed" id="about-me" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-grid">
           <div class="about-media-col">
@@ -337,12 +369,15 @@
           </div>
 
           <div class="about-copy-col">
-            <p class="section-index-line"><span>05</span><span>About Me</span></p>
+            <p class="section-index-line"><span>05</span><span>Optional Depth · About Me</span></p>
             <h2 class="about-title" id="about-heading">One technical partner from AI architecture to live growth.</h2>
             <p class="about-lead">
               I am Agu Chiedozie Victor. I partner directly with founders and operators who want complete working systems instead of juggling separate freelancers for AI, cloud, media automation, and web.
             </p>
-            <div class="about-principles">
+            <button type="button" class="mobile-disclosure-btn about-mobile-toggle" id="about-mobile-toggle" aria-expanded="false" aria-controls="about-mobile-details">
+              Read full background &amp; principles +
+            </button>
+            <div class="about-principles" id="about-mobile-details">
               <div class="about-principle-row">
                 <span class="ap-label">Direct execution</span>
                 <span class="ap-val">Blueprint to production launch with zero middlemen and 100% ownership on your cloud accounts.</span>
@@ -366,17 +401,21 @@
     </section>
 
     <!-- 6. INTERACTIVE SCATTERED LEGO TOOLBOX ("HERE'S THE TOOLS I WORK WITH") -->
-    <section class="tools-section" id="tools" aria-labelledby="tools-heading">
+    <section class="tools-section is-optional-depth is-mobile-collapsed" id="tools" aria-labelledby="tools-heading">
       <div class="container">
         <div class="section-header-split">
           <div>
-            <p class="section-index-line"><span>06</span><span>Stack · The Toolbox</span></p>
+            <p class="section-index-line"><span>06</span><span>Optional Depth · The Toolbox</span></p>
             <h2 class="section-display-title is-caps-heading" id="tools-heading">HERE'S THE TOOLS I WORK WITH</h2>
           </div>
           <p class="section-header-copy">
             Frontier AI models, cloud infrastructure, agentic IDEs, and media automation tools. Hover or tap any piece to inspect its role.
           </p>
         </div>
+
+        <button type="button" class="mobile-disclosure-btn tools-mobile-toggle" id="tools-mobile-toggle" aria-expanded="false" aria-controls="toolbox-case">
+          Open interactive 25-tool kit +
+        </button>
 
         <div class="toolbox-case" id="toolbox-case">
           <div class="toolbox-lid-bar">

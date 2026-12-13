@@ -280,5 +280,50 @@ test('projects clearly label Live Product vs Concept Demo alongside Client Work 
   assert.equal(html.includes('—'), false, 'index.html must contain zero em dashes');
 });
 
+test('mobile progressive disclosure helper, client headline metrics, and Optional Depth bridge are complete', () => {
+  const { CLIENT_ENGAGEMENTS, getProgressiveSlice } = require('./portfolio-logic');
+  const rootDir = path.resolve(__dirname, '..');
+  const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
+  // Verify pure progressive disclosure slicing
+  const sample = [1, 2, 3, 4, 5, 6, 7, 8];
+  const mobileCollapsed = getProgressiveSlice(sample, false, 3, true);
+  assert.equal(mobileCollapsed.visible.length, 3);
+  assert.equal(mobileCollapsed.hiddenCount, 5);
+  assert.equal(mobileCollapsed.hasMore, true);
+
+  const mobileExpanded = getProgressiveSlice(sample, true, 3, true);
+  assert.equal(mobileExpanded.visible.length, 8);
+  assert.equal(mobileExpanded.hiddenCount, 0);
+  assert.equal(mobileExpanded.hasMore, false);
+
+  const desktopFull = getProgressiveSlice(sample, false, 3, false);
+  assert.equal(desktopFull.visible.length, 8);
+  assert.equal(desktopFull.hasMore, false);
+
+  // Verify bold headline metrics on all Client Work engagements
+  for (const item of CLIENT_ENGAGEMENTS) {
+    assert.ok(typeof item.metricHeadline === 'string' && item.metricHeadline.length >= 2, `Missing metricHeadline for ${item.id}`);
+    assert.ok(typeof item.metricSub === 'string' && item.metricSub.length >= 8, `Missing metricSub for ${item.id}`);
+    assert.equal(item.metricHeadline.includes('—'), false);
+  }
+
+  // Verify Optional Depth bridge & all 6 mobile progressive disclosure toggles
+  assert.ok(html.includes('data-testid="depth-bridge"'), 'Optional Depth conversion bridge missing');
+  const toggleIds = [
+    'projects-mobile-toggle',
+    'deliveries-mobile-toggle',
+    'reviews-mobile-toggle',
+    'services-mobile-toggle',
+    'about-mobile-toggle',
+    'tools-mobile-toggle',
+  ];
+  for (const id of toggleIds) {
+    assert.ok(html.includes(`id="${id}"`), `Missing mobile progressive disclosure toggle: ${id}`);
+  }
+  assert.equal(html.includes('—'), false, 'index.html must contain zero em dashes');
+});
+
+
 
 
