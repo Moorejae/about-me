@@ -4356,6 +4356,10 @@ textarea {
   margin: 16px 0 0;
 }
 
+.services-mobile-summary {
+  display: none;
+}
+
 @media (max-width: 1080px) {
   .impact-header,
   .services-compact-head {
@@ -4394,6 +4398,126 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  /* Compact mobile header & brand lockup so logo never crowds or feels long */
+  .site-header {
+    padding: 9px 0;
+  }
+  .brand-lockup {
+    font-size: 13.5px;
+    gap: 7px;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+  .site-header .btn {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+
+  /* Tighter mobile Hero: hide redundant availability overlay & marquee strip */
+  .hero-section {
+    padding-bottom: 12px;
+  }
+  .hero-left {
+    padding: 22px 18px 20px;
+  }
+  .hero-statement-block {
+    margin-bottom: 16px;
+  }
+  .hero-metrics {
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+  .hero-right {
+    min-height: 196px;
+    height: 196px;
+  }
+  .hero-portrait {
+    object-position: center 18%;
+  }
+  .hero-availability-card,
+  .hero-stack-strip {
+    display: none;
+  }
+
+  /* Keep compact REZMO Flagship Card visible on mobile right beneath 2x2 Impact Numbers */
+  .impact-header {
+    margin-bottom: 16px;
+  }
+  .impact-lead {
+    display: none;
+  }
+  .flagship-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+    margin-top: 14px;
+    border-radius: 18px;
+  }
+  .flagship-preview-btn img {
+    max-height: 175px;
+    object-fit: cover;
+  }
+  .flagship-title {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .flagship-desc {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .flagship-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 0;
+    margin-bottom: 12px;
+  }
+  .flagship-stats strong {
+    font-size: 0.98rem;
+  }
+  .flagship-stats span {
+    font-size: 10.5px;
+  }
+  .flagship-actions {
+    gap: 8px;
+  }
+  .flagship-actions .btn {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+  .flagship-jump-link {
+    display: none;
+  }
+
+  /* Tighter Projects & Client Work */
+  .systems-section {
+    padding: 40px 0 36px;
+  }
+  .systems-sub {
+    display: none;
+  }
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-pill {
+    flex-shrink: 0;
+  }
   .system-row-trigger {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 6px 10px;
@@ -4410,60 +4534,174 @@ textarea {
   .system-row-domain {
     grid-column: auto;
   }
+  .client-deliveries-block {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .client-delivery-card {
+    padding: 15px 16px;
+    gap: 6px;
+  }
+  .cdc-desc {
+    display: none;
+  }
+
+  /* Tighter Client Reviews: hide redundant summary bar & filters on mobile */
+  .reviews-section {
+    padding: 36px 0 28px;
+  }
+  .reviews-head {
+    margin-bottom: 16px;
+  }
+  .reviews-summary-bar,
+  .reviews-filter-bar {
+    display: none;
+  }
+
+  /* Optional Depth: hide redundant bridge card and collapse Services, About Me & Tools into sleek 1-tap mobile drawers */
+  .depth-bridge-band {
+    display: none;
+  }
   .is-mobile-hidden {
     display: none !important;
   }
   .mobile-disclosure-btn:not(.is-empty-toggle) {
     display: flex;
   }
-  .about-section.is-mobile-collapsed .about-media-col,
-  .about-section.is-mobile-collapsed .about-principles {
+  .services-compact-section {
+    padding: 32px 0;
+  }
+  .services-compact-section.is-mobile-collapsed {
+    padding: 20px 0;
+  }
+  .services-compact-section.is-mobile-collapsed .services-compact-head {
+    margin-bottom: 12px;
+  }
+  .services-compact-section.is-mobile-collapsed .services-compact-copy,
+  .services-compact-section.is-mobile-collapsed .services-bento-grid {
     display: none;
   }
+  .services-compact-section.is-mobile-collapsed .services-mobile-summary {
+    display: block;
+    padding: 15px 16px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid rgba(16, 32, 27, 0.1);
+  }
+  .sms-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pine-mid);
+    margin-bottom: 5px;
+  }
+  .sms-copy {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+  .about-section.is-mobile-collapsed {
+    padding: 20px 0;
+  }
+  .about-section.is-mobile-collapsed .about-media-col,
+  .about-section.is-mobile-collapsed .about-lead,
+  .about-section.is-mobile-collapsed .about-principles,
+  .about-section.is-mobile-collapsed .about-actions {
+    display: none;
+  }
+  .about-section.is-mobile-collapsed .about-title {
+    margin-bottom: 0;
+  }
+  .tools-section.is-mobile-collapsed {
+    padding: 20px 0 28px;
+  }
+  .tools-section.is-mobile-collapsed .section-header-split {
+    margin-bottom: 0;
+  }
+  .tools-section.is-mobile-collapsed .section-header-copy,
   .tools-section.is-mobile-collapsed .toolbox-case {
     display: none;
   }
-  .tools-section.is-mobile-collapsed {
-    padding-bottom: 36px;
+
+  /* Direct Start a Project: remove duplicate decorative copy/quote/cards above the brief form on mobile */
+  .cta-section {
+    padding: 32px 0 20px;
   }
-  .about-section.is-mobile-collapsed {
-    padding: 36px 0;
+  .kinetic-split-headline,
+  .contact-pull-quote,
+  .contact-proof-cards,
+  .brief-direct {
+    display: none;
   }
-  .services-compact-section {
-    padding: 40px 0;
+  .brief-panel {
+    padding: 20px 16px;
+    gap: 18px;
   }
-  .reviews-section {
-    padding: 48px 0 36px;
+
+  /* Compact Footer & Footer Logo Wordmark on mobile (keep all 4 Social brand icons) */
+  .footer-horizon-spacer,
+  .footer-dir-wide,
+  .footer-dir-col:last-child .footer-dir-heading,
+  .footer-dir-col:last-child .footer-dir-list {
+    display: none;
+  }
+  .footer-content {
+    padding: 18px 18px 0;
+  }
+  .footer-directory {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .footer-social-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .footer-cta-actions {
+    margin-top: 2px;
+  }
+  .footer-meta-strip {
+    margin-top: 16px;
+  }
+  .footer-monument {
+    font-size: clamp(1rem, 4.8vw, 1.35rem);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+    padding-bottom: 14px;
   }
 }
 
 @media (max-width: 720px) {
   .impact-proof-section {
-    padding: 32px 0 40px;
+    padding: 24px 0 28px;
   }
   /* Compact 2x2 grids on mobile for punchy numbers without endless vertical scrolling */
-  .impact-metrics-grid,
-  .reviews-summary-bar {
+  .impact-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  .impact-metric-card,
-  .proof-summary-item {
-    padding: 14px 14px;
+  .impact-metric-card {
+    padding: 13px 13px;
     border-radius: 14px;
   }
-  .impact-metric-num,
-  .psi-value {
-    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  .impact-metric-num {
+    font-size: clamp(1.3rem, 5.8vw, 1.65rem);
   }
-  .impact-metric-label,
-  .psi-label {
+  .impact-metric-label {
     font-size: 12.5px;
   }
-  .impact-metric-detail,
-  .psi-sub {
+  .impact-metric-detail {
     font-size: 11.5px;
     line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .client-deliveries-grid,
   .reviews-wall,
@@ -4471,56 +4709,21 @@ textarea {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .depth-bridge-card {
-    padding: 18px 18px;
-    border-radius: 16px;
-  }
-  .depth-bridge-actions {
-    width: 100%;
-  }
-  .depth-bridge-actions .btn {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
   .review-proof-card.is-lead-proof {
     grid-column: span 1;
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
   .review-proof-card {
-    padding: 18px;
+    padding: 16px;
   }
   .client-deliveries-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-  }
-  .flagship-card {
-    padding: 18px;
-    border-radius: 20px;
-  }
-  .flagship-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
-  .flagship-stats strong {
-    font-size: 1rem;
-  }
-  .flagship-stats span {
-    font-size: 11px;
-  }
-  .contact-proof-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .contact-proof-card {
-    padding: 14px;
-  }
   .inquiry-form-card {
-    padding: 22px 18px;
-    border-radius: 20px;
-  }
-  .contact-pull-quote {
-    padding: 20px 18px;
+    padding: 20px 16px;
+    border-radius: 18px;
   }
 }
 

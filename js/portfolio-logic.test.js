@@ -321,6 +321,16 @@ test('mobile progressive disclosure helper, client headline metrics, and Optiona
   for (const id of toggleIds) {
     assert.ok(html.includes(`id="${id}"`), `Missing mobile progressive disclosure toggle: ${id}`);
   }
+  assert.ok(html.includes('id="services"'), 'Services section missing');
+  assert.ok(html.includes('services-compact-section is-optional-depth is-mobile-collapsed'), 'Services should start collapsed on mobile');
+  assert.ok(html.includes('data-testid="services-mobile-summary"'), 'Mobile What I Offer summary card missing');
+  assert.ok(html.includes('What I Offer'), 'What I Offer label missing');
+  assert.ok(html.includes('See All Services (6)'), 'See All Services mobile toggle label missing');
+  assert.ok(html.includes('Show 6 more concept demos'), 'Mobile concept demo disclosure should hide 6 extra demos initially');
+
+  const tightMobileSlice = getProgressiveSlice(sample, false, 2, true);
+  assert.equal(tightMobileSlice.visible.length, 2);
+  assert.equal(tightMobileSlice.hiddenCount, 6);
   assert.equal(html.includes('—'), false, 'index.html must contain zero em dashes');
 });
 

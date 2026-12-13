@@ -171,7 +171,7 @@
         var isReadMoreOpen = Boolean(state.expandedReadMore[project.id]);
         var readMoreId = 'readmore-' + project.id;
         var isLiveBuild = project.buildType === 'live-product';
-        var isMobileHidden = !state.mobileExpanded.projects && idx >= 3;
+        var isMobileHidden = !state.mobileExpanded.projects && idx >= 2;
         var typeBadgeHtml =
           '<span class="build-type-badge ' +
           (isLiveBuild ? 'is-live-product' : 'is-concept-demo') +
@@ -276,7 +276,7 @@
 
     var projToggleBtn = document.getElementById('projects-mobile-toggle');
     if (projToggleBtn) {
-      var hiddenProjCount = Math.max(0, visible.length - 3);
+      var hiddenProjCount = Math.max(0, visible.length - 2);
       if (hiddenProjCount === 0) {
         projToggleBtn.classList.add('is-empty-toggle');
       } else {
@@ -661,19 +661,30 @@
   /* ---------- Compact 3x2 Services Bento Grid ---------- */
   function initServices() {
     var trackEl = pillarsTrackEl;
+    var servicesSec = document.getElementById('services');
     var toggleBtn = document.getElementById('services-mobile-toggle');
     var services = logic.SERVICES || [];
     if (!trackEl || !services.length) return;
+
+    function syncServicesDisclosure() {
+      if (servicesSec) {
+        servicesSec.classList.toggle('is-mobile-collapsed', !state.mobileExpanded.services);
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', state.mobileExpanded.services ? 'true' : 'false');
+        toggleBtn.textContent = state.mobileExpanded.services
+          ? 'Hide Services −'
+          : 'See All Services (' + services.length + ') +';
+      }
+    }
 
     function renderServicesCards() {
       trackEl.innerHTML = services
         .map(function (svc, idx) {
           var cardTone = 'pillar-card-' + ((idx % 6) + 1);
-          var isMobileHidden = !state.mobileExpanded.services && idx >= 2;
           return (
             '<article class="pillar-card ' +
             cardTone +
-            (isMobileHidden ? ' is-mobile-hidden' : '') +
             '">' +
             '<div>' +
             '<div class="pillar-top">' +
@@ -696,13 +707,7 @@
         .join('');
 
       pillarCards = Array.from(trackEl.querySelectorAll('.pillar-card'));
-      if (toggleBtn) {
-        var extraCount = Math.max(0, services.length - 2);
-        toggleBtn.setAttribute('aria-expanded', state.mobileExpanded.services ? 'true' : 'false');
-        toggleBtn.textContent = state.mobileExpanded.services
-          ? 'Show fewer services ↑'
-          : 'Show ' + extraCount + ' more services ↓';
-      }
+      syncServicesDisclosure();
     }
 
     renderServicesCards();
@@ -710,7 +715,7 @@
     if (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
         state.mobileExpanded.services = !state.mobileExpanded.services;
-        renderServicesCards();
+        syncServicesDisclosure();
       });
     }
 
@@ -1065,7 +1070,7 @@
       wallEl.innerHTML = visible
         .map(function (rev, idx) {
           var isLead = idx === 0 && visible.length >= 4;
-          var isMobileHidden = !state.mobileExpanded.reviews && idx >= 3;
+          var isMobileHidden = !state.mobileExpanded.reviews && idx >= 2;
           return (
             '<article class="review-proof-card' +
             (isLead ? ' is-lead-proof' : '') +
@@ -1103,7 +1108,7 @@
         .join('');
 
       if (toggleBtn) {
-        var extraCount = Math.max(0, visible.length - 3);
+        var extraCount = Math.max(0, visible.length - 2);
         if (extraCount === 0) {
           toggleBtn.classList.add('is-empty-toggle');
         } else {
@@ -1155,8 +1160,8 @@
         aboutSec.classList.toggle('is-mobile-collapsed', !state.mobileExpanded.about);
         aboutToggle.setAttribute('aria-expanded', state.mobileExpanded.about ? 'true' : 'false');
         aboutToggle.textContent = state.mobileExpanded.about
-          ? 'Hide background details −'
-          : 'Read full background & principles +';
+          ? 'Hide About & Process −'
+          : 'Read About & Process +';
       });
     }
 
@@ -1168,10 +1173,25 @@
         toolsSec.classList.toggle('is-mobile-collapsed', !state.mobileExpanded.tools);
         toolsToggle.setAttribute('aria-expanded', state.mobileExpanded.tools ? 'true' : 'false');
         toolsToggle.textContent = state.mobileExpanded.tools
-          ? 'Collapse 25-tool kit −'
-          : 'Open interactive 25-tool kit +';
+          ? 'Hide 25-Tool Stack −'
+          : 'Show 25-Tool Stack +';
       });
     }
+
+    // Auto-expand collapsed mobile drawers when a visitor jumps straight to them via CTA links
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (href === '#services' && !state.mobileExpanded.services) {
+        var svcBtn = document.getElementById('services-mobile-toggle');
+        if (svcBtn) svcBtn.click();
+      } else if (href === '#about-me' && !state.mobileExpanded.about && aboutToggle) {
+        aboutToggle.click();
+      } else if (href === '#tools' && !state.mobileExpanded.tools && toolsToggle) {
+        toolsToggle.click();
+      }
+    });
   }
 
   /* ---------- Pop-Out Impact Metrics Strip ---------- */
