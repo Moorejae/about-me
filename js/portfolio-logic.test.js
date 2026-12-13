@@ -195,26 +195,43 @@ test('footer social links have matching local SVG brand images on disk', () => {
   assert.equal(html.includes('—'), false, 'index.html must not contain em dashes');
 });
 
-test('page structure includes new hero statement, updated headings, project read-more sales data, and zero em dashes', () => {
+test('page structure includes new hero statement, impact metrics, flagship priority, all 8 live app URLs, and elevated contact pull-quote', () => {
+  const { IMPACT_METRICS } = require('./portfolio-logic');
   const rootDir = path.resolve(__dirname, '..');
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
   assert.ok(html.includes('I am an AI Systems'), 'Hero missing new AI Systems & Growth Architect statement');
   assert.ok(html.includes('Growth Architect.'), 'Hero missing Growth Architect line');
   assert.ok(html.includes('automated marketing engines that run and grow businesses on autopilot.'), 'Hero missing full architectural statement');
   assert.equal(html.includes('hero-timer-bar'), false, 'Hero timer should be removed');
+  assert.ok(html.includes('id="impact-proof"'), 'Impact proof section missing');
+  assert.ok(html.includes('data-testid="flagship-spotlight"'), 'Flagship spotlight card missing');
+  assert.ok(html.includes('data-testid="contact-pull-quote"'), 'Contact pull-quote card missing');
   assert.ok(html.includes('What I build and deliver'), 'Merged services heading missing');
   assert.ok(html.includes("HERE'S THE TOOLS I WORK WITH"), 'Tools heading should be updated');
   assert.ok(html.includes("HERE'S MY PROJECTS"), 'Projects heading should be updated');
   assert.ok(html.includes('CLIENT REVIEWS'), 'Client reviews heading should be updated');
   assert.ok(html.includes('id="modal-readmore-btn"'), 'Modal read-more toggle missing');
-  assert.equal(html.includes('Four systems.'), false, 'Old Four systems heading should be replaced');
-  assert.equal(html.includes('id="the-advantage"'), false, 'How I Build section should be removed');
-  assert.equal(html.includes('id="why-work-with-me"'), false, 'Why Work With Me section should be removed');
-  assert.ok(html.includes('id="review-spotlight"'), 'Redesigned review spotlight missing');
-  assert.ok(html.includes('id="review-roster"'), 'Redesigned review roster missing');
+
+  // Verify busy-founder priority order: Flagship -> Projects -> Reviews -> Services -> About -> Tools -> Contact
+  const idxImpact = html.indexOf('id="impact-proof"');
+  const idxProjects = html.indexOf('id="live-systems"');
+  const idxReviews = html.indexOf('id="client-reviews"');
+  const idxServices = html.indexOf('id="services"');
+  const idxAbout = html.indexOf('id="about-me"');
+  assert.ok(idxImpact < idxProjects && idxProjects < idxReviews && idxReviews < idxServices && idxServices < idxAbout, 'Sections should prioritize Flagship, Projects, and Reviews first');
+
   assert.equal(html.includes('—'), false, 'index.html must contain zero em dashes');
 
+  assert.equal(IMPACT_METRICS.length, 4);
+  for (const metric of IMPACT_METRICS) {
+    assert.ok(typeof metric.value === 'number' && metric.value > 0);
+    assert.equal(metric.detail.includes('—'), false);
+  }
+
   for (const project of PROJECTS) {
+    assert.ok(typeof project.liveUrl === 'string' && project.liveUrl.startsWith('https://'), `Missing liveUrl for ${project.id}`);
+    assert.equal(project.liveUrl.includes(' '), false, `liveUrl must not contain spaces for ${project.id}`);
     assert.ok(typeof project.aboutSite === 'string' && project.aboutSite.length >= 100, `Missing aboutSite for ${project.id}`);
     assert.ok(typeof project.howItDrivesSales === 'string' && project.howItDrivesSales.length >= 100, `Missing howItDrivesSales for ${project.id}`);
     assert.equal(project.aboutSite.includes('—'), false, `Em dash in aboutSite for ${project.id}`);

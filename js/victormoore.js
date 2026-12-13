@@ -109,7 +109,7 @@
 
     if (project.liveUrl) {
       stageLiveLinkEl.href = project.liveUrl;
-      stageLiveLinkEl.textContent = 'Visit ' + project.domain + ' ↗';
+      stageLiveLinkEl.textContent = project.liveLabel || 'Open Live App ↗';
       stageLiveLinkEl.style.display = 'inline-flex';
     } else {
       stageLiveLinkEl.style.display = 'none';
@@ -148,9 +148,9 @@
         var liveLink = project.liveUrl
           ? '<a class="stage-live-link" href="' +
             escapeHtml(project.liveUrl) +
-            '" target="_blank" rel="noopener noreferrer">Visit ' +
-            escapeHtml(project.domain) +
-            ' ↗</a>'
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(project.liveLabel || 'Open Live App ↗') +
+            '</a>'
           : '';
 
         var isReadMoreOpen = Boolean(state.expandedReadMore[project.id]);
@@ -297,7 +297,7 @@
 
     if (project.liveUrl) {
       modalLiveLinkEl.href = project.liveUrl;
-      modalLiveLinkEl.textContent = 'Visit ' + project.domain + ' ↗';
+      modalLiveLinkEl.textContent = project.liveLabel || 'Open Live App ↗';
       modalLiveLinkEl.style.display = 'inline-flex';
     } else {
       modalLiveLinkEl.style.display = 'none';
@@ -571,7 +571,13 @@
     });
   }
 
-  /* Footer quick-open buttons for live systems */
+  /* Flagship spotlight and footer quick-open buttons for live systems */
+  document.querySelectorAll('.flagship-card [data-open-project]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openModal(btn.getAttribute('data-open-project'));
+    });
+  });
+
   document.querySelectorAll('[data-footer-project]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       openModal(btn.getAttribute('data-footer-project'));
@@ -1068,7 +1074,88 @@
     }
   }
 
+  /* ---------- Pop-Out Impact Metrics Strip ---------- */
+  function initImpactMetrics() {
+    var gridEl = document.getElementById('impact-metrics-grid');
+    var metrics = logic.IMPACT_METRICS || [];
+    if (!gridEl || !metrics.length) return;
+
+    gridEl.innerHTML = metrics
+      .map(function (item, idx) {
+        return (
+          '<article class="impact-metric-card" style="--pop-delay:' +
+          idx * 85 +
+          'ms">' +
+          '<div class="impact-metric-num" data-target-val="' +
+          escapeHtml(item.value) +
+          '" data-suffix="' +
+          escapeHtml(item.suffix) +
+          '">' +
+          escapeHtml(item.value + item.suffix) +
+          '</div>' +
+          '<h3 class="impact-metric-label">' +
+          escapeHtml(item.label) +
+          '</h3>' +
+          '<p class="impact-metric-detail">' +
+          escapeHtml(item.detail) +
+          '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+
+    var cards = Array.from(gridEl.querySelectorAll('.impact-metric-card'));
+    var nums = Array.from(gridEl.querySelectorAll('.impact-metric-num'));
+
+    function revealAll(animateCount) {
+      cards.forEach(function (c) {
+        c.classList.add('is-popped');
+      });
+      if (!animateCount || reducedMotion) return;
+      nums.forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-target-val'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        if (Number.isNaN(target)) return;
+        var duration = 680;
+        var start = performance.now();
+        function step(now) {
+          var t = logic.clamp01((now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var current = Math.max(1, Math.round(eased * target));
+          el.textContent = (t >= 1 ? target : current) + suffix;
+          if (t < 1) {
+            window.requestAnimationFrame(step);
+          }
+        }
+        window.requestAnimationFrame(step);
+      });
+    }
+
+    if (reducedMotion || typeof window.IntersectionObserver !== 'function') {
+      revealAll(false);
+      return;
+    }
+
+    var triggered = false;
+    var observer = new window.IntersectionObserver(
+      function (entries) {
+        if (triggered) return;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            triggered = true;
+            revealAll(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(gridEl);
+  }
+
   /* ---------- Initialize ---------- */
+  initImpactMetrics();
   renderFilters();
   renderSystemsList();
   initServices();
