@@ -200,9 +200,9 @@ test('page structure includes new hero statement, impact metrics, flagship prior
   const rootDir = path.resolve(__dirname, '..');
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 
-  assert.ok(html.includes('I am an AI Systems'), 'Hero missing new AI Systems & Growth Architect statement');
-  assert.ok(html.includes('Growth Architect.'), 'Hero missing Growth Architect line');
-  assert.ok(html.includes('automated marketing engines that run and grow businesses on autopilot.'), 'Hero missing full architectural statement');
+  assert.ok(html.includes('I build AI systems'), 'Hero missing unified AI systems statement');
+  assert.ok(html.includes('automated workflows.'), 'Hero missing automated workflows line');
+  assert.ok(html.includes('custom tools like REZMO, tailored automation workflows, RAG systems, websites, and technical SEO'), 'Hero missing unified builder statement');
   assert.equal(html.includes('hero-timer-bar'), false, 'Hero timer should be removed');
   assert.ok(html.includes('id="impact-proof"'), 'Impact proof section missing');
   assert.ok(html.includes('data-testid="flagship-spotlight"'), 'Flagship spotlight card missing');
